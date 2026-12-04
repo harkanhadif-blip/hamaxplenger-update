@@ -1,0 +1,27 @@
+{
+  "version": "1.5.0",
+  "minAllowedVersion": "1.5.0",
+  "mandatory": true,
+  "publishedAt": "2026-12-04T12:27:14.057Z",
+  "notes": "Pembaruan wajib ZENSSTUDIO v1.5.0 — Perbaikan TikTok HD Anti-Buram (1080p CQ VBR), YouTube 2K/4K VP9, Studio Foto & Upscale 2x/4x ala CapCut, ZENS AI 2.0 gaya Gemini, UI Gen-Z Clean, Mirror Web + Google Drive (harkanhadif@gmail.com), & Bantuan Gmail.",
+  "gdriveUrl": "https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X",
+  "webPortalUrl": "https://harkanhadif-blip.github.io/hamaxplenger-update/",
+  "githubReleaseUrl": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest",
+  "supportEmail": "harkanhadif@gmail.com",
+  "setup": {
+    "file": "ZENSSTUDIO-Setup-1.5.0.exe",
+    "url": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v1.5.0/ZENSSTUDIO-Setup-1.5.0.exe",
+    "gdriveUrl": "https://drive.google.com/file/d/1oGcRz5LD2TGRdF-4ZOEyGUPKwgnuQ_y8/view?usp=sharing",
+    "sha256": "158769c784506491c59be8e03de080e3610f097c74cf331a57b807d6baabfa33",
+    "size": 166394955
+  },
+  "portable": {
+    "file": "ZENSSTUDIO-Portable-1.5.0.exe",
+    "url": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v1.5.0/ZENSSTUDIO-Portable-1.5.0.exe",
+    "gdriveUrl": "https://drive.google.com/file/d/1eI2knejhaQxDhWUD7J1lZMdTk-JT_jgj/view?usp=sharing",
+    "sha256": "8afad430a2cbf719fb29a55626fda2b8c4eabff643fd13b364cf97e7b7cdc136",
+    "size": 148018531
+  },
+  "downloadUrl": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v1.5.0/ZENSSTUDIO-Setup-1.5.0.exe",
+  "sha256": "158769c784506491c59be8e03de080e3610f097c74cf331a57b807d6baabfa33"
+}

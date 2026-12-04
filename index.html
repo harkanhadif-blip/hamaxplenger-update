@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZENSSTUDIO — Portal Pembaruan Resmi (v1.5.0)</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #12161f;
+      --panel2: #181d29;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #6366f1;
+      --sky: #38bdf8;
+      --green: #10b981;
+      --text: #f3f5fa;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding: 32px 18px 48px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap { width: 100%; max-width: 820px; display: flex; flex-direction: column; gap: 18px; }
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.22);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #e0e7ff;
+    }
+    .pill.green {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    h1 { font-size: 26px; font-weight: 800; color: #ffffff; }
+    .sub { font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card h2 { font-size: 17px; font-weight: 800; color: #ffffff; }
+    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 11px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: #ffffff;
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.1); border-color: var(--sky); }
+    .btn.primary { background: linear-gradient(90deg, var(--accent), #4f46e5); border-color: transparent; }
+    .btn.drive { background: #162436; border-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
+    .meta-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0a0c12;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      word-break: break-all;
+    }
+    .steps { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
+    .support-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill" id="verPill">Versi Terbaru: v1.5.0</span>
+        <span class="pill green">SHA-256 Terverifikasi • Aman Windows 10/11 &amp; Custom OS</span>
+      </div>
+      <h1>ZENSSTUDIO — Portal Unduhan &amp; Update Resmi</h1>
+      <p class="sub">
+        Gunakan halaman ini jika pembaruan otomatis di dalam aplikasi mengalami kendala jaringan/ISP. Seluruh pengguna versi <strong>v1.1.0, v1.2.0, v1.3.0, maupun v1.4.0</strong> dapat langsung mengunduh dan menjalankan installer v1.5.0 di bawah tanpa perlu uninstall aplikasi lama.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Pilih Jalur Unduhan Resmi (GitHub CDN &amp; Google Drive)</h2>
+      <div class="dl-grid">
+        <a id="btnSetupGh" class="btn primary" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest/download/ZENSSTUDIO-Setup-1.5.0.exe">
+          ⬇ Unduh Setup v1.5.0 (GitHub)
+        </a>
+        <a id="btnDrive" class="btn drive" href="https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X" target="_blank" rel="noopener">
+          ☁ Unduh via Google Drive Resmi
+        </a>
+        <a id="btnPortableGh" class="btn" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest/download/ZENSSTUDIO-Portable-1.5.0.exe">
+          📦 Unduh Portable v1.5.0 (Tanpa Install)
+        </a>
+      </div>
+      <div class="meta-box" id="releaseMetaBox">
+        Memeriksa manifest terbaru dari server ZENSSTUDIO…
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cara Update Manual yang Aman (Data &amp; Aktivasi Tetap Tersimpan)</h2>
+      <ol class="steps">
+        <li>Klik <strong>Unduh Setup v1.5.0</strong> (atau via <strong>Google Drive Resmi</strong> jika GitHub diblokir jaringan Anda).</li>
+        <li>Tutup ZENSSTUDIO versi lama terlebih dahulu, lalu jalankan file <code>ZENSSTUDIO-Setup-1.5.0.exe</code>.</li>
+        <li>Installer akan memperbarui aplikasi secara otomatis tanpa menghapus aktivasi perangkat Anda.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Saran, Kendala Kualitas, atau Laporan Bug?</h2>
+      <p class="sub">Hubungi developer langsung atau bergabung ke komunitas Discord (role <code>tiktokhd</code>):</p>
+      <div class="support-row">
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=harkanhadif%40gmail.com&su=Bantuan%20%2F%20Saran%20ZENSSTUDIO%20v1.5.0" target="_blank" rel="noopener">
+          ✉ Kirim Email: harkanhadif@gmail.com
+        </a>
+        <a class="btn" href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener">
+          💬 Discord Resmi (Role tiktokhd)
+        </a>
+        <a class="btn" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases" target="_blank" rel="noopener">
+          📋 Semua Rilis GitHub
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const box = document.getElementById('releaseMetaBox');
+      const verPill = document.getElementById('verPill');
+      const btnSetup = document.getElementById('btnSetupGh');
+      const btnPort = document.getElementById('btnPortableGh');
+      const btnDrive = document.getElementById('btnDrive');
+
+      fetch('./version.json?_t=' + Date.now())
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((data) => {
+          const v = data.version || '1.5.0';
+          verPill.textContent = 'Versi Terbaru: v' + v;
+          if (data.setup && data.setup.url) btnSetup.href = data.setup.url;
+          if (data.portable && data.portable.url) btnPort.href = data.portable.url;
+          if (data.gdriveUrl) btnDrive.href = data.gdriveUrl;
+
+          const lines = [
+            'Versi Aktif: v' + v + ' (Wajib Sinkron)',
+            'Catatan Rilis: ' + (data.notes || '-'),
+            data.setup ? ('SHA-256 Setup: ' + data.setup.sha256) : '',
+            data.portable ? ('SHA-256 Portable: ' + data.portable.sha256) : '',
+            data.setup && data.setup.gdriveUrl ? ('Link File Setup GDrive: ' + data.setup.gdriveUrl) : ''
+          ].filter(Boolean);
+          box.innerHTML = lines.map((l) => l.replace(/</g, '&lt;')).join('<br>');
+        })
+        .catch(() => {
+          box.textContent = 'Versi rilis v1.5.0 siap diunduh melalui tombol GitHub atau Google Drive di atas.';
+        });
+    })();
+  </script>
+</body>
+</html>
