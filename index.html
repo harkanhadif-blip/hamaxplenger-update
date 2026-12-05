@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZENSSTUDIO — Portal Pembaruan Resmi (v1.5.0)</title>
+  <title>ZENSSTUDIO — Portal Unduhan &amp; Update Resmi (v1.6.0)</title>
   <style>
     :root {
       --bg: #0b0d12;
@@ -21,7 +21,7 @@
       min-height: 100vh;
       background:
         radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.11), transparent 45%),
         var(--bg);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -29,7 +29,7 @@
       display: flex;
       justify-content: center;
     }
-    .wrap { width: 100%; max-width: 820px; display: flex; flex-direction: column; gap: 18px; }
+    .wrap { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; }
     .hero {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -84,15 +84,17 @@
       transition: transform 0.12s ease, filter 0.12s ease;
     }
     .btn:hover { transform: translateY(-1px); filter: brightness(1.1); border-color: var(--sky); }
+    .btn.mediafire { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: rgba(56, 189, 248, 0.55); }
     .btn.primary { background: linear-gradient(90deg, var(--accent), #4f46e5); border-color: transparent; }
     .btn.drive { background: #162436; border-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
+    .btn.discord { background: #5865f2; border-color: transparent; }
     .meta-box {
       padding: 12px 14px;
       border-radius: 10px;
       background: #0a0c12;
       border: 1px solid var(--border);
       font-size: 12.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #cbd5e1;
       word-break: break-all;
     }
@@ -105,26 +107,29 @@
   <div class="wrap">
     <section class="hero">
       <div class="badge-row">
-        <span class="pill" id="verPill">Versi Terbaru: v1.5.0</span>
-        <span class="pill green">SHA-256 Terverifikasi • Aman Windows 10/11 &amp; Custom OS</span>
+        <span class="pill" id="verPill">Versi Terbaru: v1.6.0</span>
+        <span class="pill green">SHA-256 Terverifikasi • MediaFire &amp; Drive Direct • Windows 10/11 &amp; Custom OS</span>
       </div>
       <h1>ZENSSTUDIO — Portal Unduhan &amp; Update Resmi</h1>
       <p class="sub">
-        Gunakan halaman ini jika pembaruan otomatis di dalam aplikasi mengalami kendala jaringan/ISP. Seluruh pengguna versi <strong>v1.1.0, v1.2.0, v1.3.0, maupun v1.4.0</strong> dapat langsung mengunduh dan menjalankan installer v1.5.0 di bawah tanpa perlu uninstall aplikasi lama.
+        Hanya menyediakan versi terbaru <strong>v1.6.0</strong> (link versi lama telah dibersihkan). Unduh langsung file Setup maupun Portable melalui <strong>Server Direct Cepat</strong>, <strong>MediaFire Resmi</strong>, maupun <strong>Google Drive Resmi</strong>. Pengguna versi <strong>v1.1.0 – v1.5.0</strong> cukup jalankan installer v1.6.0 tanpa uninstall.
       </p>
     </section>
 
     <section class="card">
-      <h2>Pilih Jalur Unduhan Resmi (GitHub CDN &amp; Google Drive)</h2>
+      <h2>Pilih Jalur Unduhan Resmi v1.6.0 (Setup · Portable · MediaFire · Google Drive)</h2>
       <div class="dl-grid">
-        <a id="btnSetupGh" class="btn primary" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest/download/ZENSSTUDIO-Setup-1.5.0.exe">
-          ⬇ Unduh Setup v1.5.0 (GitHub)
+        <a id="btnSetupDirect" class="btn primary" href="https://drive.usercontent.google.com/download?id=1VB_uok8E0epgmMxQ-QzsNFzUc_Dsc39i&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.6.0.exe">
+          ⬇ Unduh Setup v1.6.0 Langsung (158 MB)
+        </a>
+        <a id="btnPortableDirect" class="btn" href="https://drive.usercontent.google.com/download?id=1cxJQh-oIO2PU5KvDL9kWnQBpEK8Rtmnk&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.6.0.exe">
+          📦 Unduh Portable v1.6.0 Langsung (141 MB)
+        </a>
+        <a id="btnMediafire" class="btn mediafire" href="https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO" target="_blank" rel="noopener">
+          🔥 Unduh via MediaFire Resmi
         </a>
         <a id="btnDrive" class="btn drive" href="https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X" target="_blank" rel="noopener">
-          ☁ Unduh via Google Drive Resmi
-        </a>
-        <a id="btnPortableGh" class="btn" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest/download/ZENSSTUDIO-Portable-1.5.0.exe">
-          📦 Unduh Portable v1.5.0 (Tanpa Install)
+          ☁ Buka Folder Google Drive v1.6.0
         </a>
       </div>
       <div class="meta-box" id="releaseMetaBox">
@@ -133,26 +138,26 @@
     </section>
 
     <section class="card">
-      <h2>Cara Update Manual yang Aman (Data &amp; Aktivasi Tetap Tersimpan)</h2>
+      <h2>Cara Update &amp; Aktivasi Open Ticket Discord</h2>
       <ol class="steps">
-        <li>Klik <strong>Unduh Setup v1.5.0</strong> (atau via <strong>Google Drive Resmi</strong> jika GitHub diblokir jaringan Anda).</li>
-        <li>Tutup ZENSSTUDIO versi lama terlebih dahulu, lalu jalankan file <code>ZENSSTUDIO-Setup-1.5.0.exe</code>.</li>
-        <li>Installer akan memperbarui aplikasi secara otomatis tanpa menghapus aktivasi perangkat Anda.</li>
+        <li>Klik <strong>Unduh Setup v1.6.0 Langsung</strong> (atau lewat <strong>MediaFire</strong> / <strong>Google Drive v1.6.0</strong>) untuk mendapatkan berkas terbaru.</li>
+        <li>Tutup ZENSSTUDIO versi lama terlebih dahulu, lalu jalankan file <code>ZENSSTUDIO-Setup-1.6.0.exe</code>.</li>
+        <li>Untuk pengguna baru: gabung ke server Discord kami lalu buat <strong>Open Ticket</strong> (role <code>tiktokhd</code>) untuk mendapatkan Kode Akses Generator (cukup 1× di PC Anda).</li>
       </ol>
     </section>
 
     <section class="card">
-      <h2>Saran, Kendala Kualitas, atau Laporan Bug?</h2>
-      <p class="sub">Hubungi developer langsung atau bergabung ke komunitas Discord (role <code>tiktokhd</code>):</p>
+      <h2>Open Ticket Discord, Saran Fitur, atau Laporan Bug</h2>
+      <p class="sub">Seluruh kendala penggunaan, usul fitur update berikutnya, dan laporan bug dilayani lewat <strong>Open Ticket Discord</strong> atau email resmi developer:</p>
       <div class="support-row">
-        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=harkanhadif%40gmail.com&su=Bantuan%20%2F%20Saran%20ZENSSTUDIO%20v1.5.0" target="_blank" rel="noopener">
-          ✉ Kirim Email: harkanhadif@gmail.com
+        <a class="btn discord" href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener">
+          💬 Discord Resmi (Buat Open Ticket · Role tiktokhd)
         </a>
-        <a class="btn" href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener">
-          💬 Discord Resmi (Role tiktokhd)
+        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=harkanhadif%40gmail.com&su=Bantuan%20%2F%20Saran%20ZENSSTUDIO%20v1.6.0" target="_blank" rel="noopener">
+          ✉ Email: harkanhadif@gmail.com
         </a>
         <a class="btn" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases" target="_blank" rel="noopener">
-          📋 Semua Rilis GitHub
+          📋 Rilis GitHub Terbaru
         </a>
       </div>
     </section>
@@ -162,30 +167,36 @@
     (function () {
       const box = document.getElementById('releaseMetaBox');
       const verPill = document.getElementById('verPill');
-      const btnSetup = document.getElementById('btnSetupGh');
-      const btnPort = document.getElementById('btnPortableGh');
+      const btnMediafire = document.getElementById('btnMediafire');
+      const btnSetup = document.getElementById('btnSetupDirect');
+      const btnPort = document.getElementById('btnPortableDirect');
       const btnDrive = document.getElementById('btnDrive');
 
       fetch('./version.json?_t=' + Date.now())
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then((data) => {
-          const v = data.version || '1.5.0';
+          const v = data.version || '1.6.0';
           verPill.textContent = 'Versi Terbaru: v' + v;
+          if (data.mediafireUrl || (data.setup && data.setup.mediafireUrl)) {
+            btnMediafire.href = data.mediafireUrl || data.setup.mediafireUrl;
+          }
           if (data.setup && data.setup.url) btnSetup.href = data.setup.url;
           if (data.portable && data.portable.url) btnPort.href = data.portable.url;
           if (data.gdriveUrl) btnDrive.href = data.gdriveUrl;
 
           const lines = [
-            'Versi Aktif: v' + v + ' (Wajib Sinkron)',
+            'Versi Aktif: v' + v + ' (Wajib Sinkron — Hanya Versi Terbaru)',
             'Catatan Rilis: ' + (data.notes || '-'),
-            data.setup ? ('SHA-256 Setup: ' + data.setup.sha256) : '',
-            data.portable ? ('SHA-256 Portable: ' + data.portable.sha256) : '',
-            data.setup && data.setup.gdriveUrl ? ('Link File Setup GDrive: ' + data.setup.gdriveUrl) : ''
+            data.mediafireUrl ? ('MediaFire Resmi: ' + data.mediafireUrl) : '',
+            data.setup && data.setup.sha256 ? ('SHA-256 Setup: ' + data.setup.sha256) : '',
+            data.portable && data.portable.sha256 ? ('SHA-256 Portable: ' + data.portable.sha256) : '',
+            data.setup && data.setup.gdriveUrl ? ('Google Drive Setup: ' + data.setup.gdriveUrl) : '',
+            data.portable && data.portable.gdriveUrl ? ('Google Drive Portable: ' + data.portable.gdriveUrl) : ''
           ].filter(Boolean);
           box.innerHTML = lines.map((l) => l.replace(/</g, '&lt;')).join('<br>');
         })
         .catch(() => {
-          box.textContent = 'Versi rilis v1.5.0 siap diunduh melalui tombol GitHub atau Google Drive di atas.';
+          box.textContent = 'Versi terbaru v1.6.0 siap diunduh melalui tombol Unduh Langsung, MediaFire, atau Google Drive di atas.';
         });
     })();
   </script>
