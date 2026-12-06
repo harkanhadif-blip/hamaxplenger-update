@@ -1,33 +1,36 @@
 {
-  "version": "1.7.0",
-  "minAllowedVersion": "1.7.0",
+  "version": "1.8.0",
+  "minAllowedVersion": "1.8.0",
   "mandatory": true,
   "isDirectExe": true,
-  "publishedAt": "2026-12-06T13:14:53.764Z",
-  "notes": "Pembaruan wajib ZENSSTUDIO v1.7.0 (All-In-One Pro Creator Suite) — Gabung Multi-Klip Transisi xfade, Smart Silence Remover, Subtitle Burn-In .SRT, Kurva Velocity, PiP Green Screen, Audio Broadcast -14 LUFS + BGM Auto-Ducking, Ekstrak MP3 320k, Edit Foto 5K Split Slider + Batch Logo PNG, Preset Kreator Pribadi, Riwayat Ekspor, Auto-Failover Mirror (Drive Direct, MediaFire, Portal Web, GitHub), & ZENS AI 4.0 Spek PC.",
+  "revokedHwids": [],
+  "publishedAt": "2026-12-06T17:00:19.118Z",
+  "notes": "Pembaruan wajib ZENSSTUDIO v1.8.0 (Ultimate Pro Creator Suite) — Auto HDR-to-SDR Tone-Mapping iPhone, Codec HEVC H.265, 3D LUT Sinema (.CUBE), Real Audio Beat-Sync BPM, Streamer Split 9:16, Subtitle Karaoke Per-Kata & Auto-Caption Suara, Multi-Export 3 Platform, HTTP Range 206 Resume Updater, & Keamanan Ed25519 Per-HWID. Seluruh pengguna versi lama wajib update dan login ulang memakai Kode Akses Baru v1.8.0 via Open Ticket Discord.",
   "gdriveUrl": "https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X",
   "mediafireUrl": "https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO",
   "webPortalUrl": "https://harkanhadif-blip.github.io/hamaxplenger-update/",
   "githubReleaseUrl": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest",
   "supportEmail": "harkanhadif@gmail.com",
   "setup": {
-    "file": "ZENSSTUDIO-Setup-1.7.0.exe",
-    "url": "https://drive.usercontent.google.com/download?id=1_r2wU8w2hnQ9XeIOVxOKufnbvH6mAuDj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.7.0.exe",
+    "file": "ZENSSTUDIO-Setup-1.8.0.exe",
+    "url": "https://drive.usercontent.google.com/download?id=1-o_58p42AWxss5p04O5AbodhBBj_TQNj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.8.0.exe",
+    "fallbackUrl": "https://drive.usercontent.google.com/download?id=18q0gMaDrv3gW8IHi-iFK6Ole1J548nwU&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.8.0.exe",
     "isDirectExe": true,
-    "gdriveUrl": "https://drive.google.com/file/d/1_r2wU8w2hnQ9XeIOVxOKufnbvH6mAuDj/view?usp=sharing",
+    "gdriveUrl": "https://drive.google.com/file/d/1-o_58p42AWxss5p04O5AbodhBBj_TQNj/view?usp=sharing",
     "mediafireUrl": "https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO",
-    "sha256": "3cd29bef3fd7b8cf7c77c37715e33ff761b711fec0c5207d3e5f2ecb1aaa03f3",
-    "size": 166422396
+    "sha256": "ff7f153147858a3bac30321f30560a6298e3f3e10a4f8df9fce77c32dac75934",
+    "size": 166430349
   },
   "portable": {
-    "file": "ZENSSTUDIO-Portable-1.7.0.exe",
-    "url": "https://drive.usercontent.google.com/download?id=1bh8F1lbDzt8PmYtunxHjYmano5Xh38UW&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.7.0.exe",
+    "file": "ZENSSTUDIO-Portable-1.8.0.exe",
+    "url": "https://drive.usercontent.google.com/download?id=1xHAy_3URqiDJaxdyAVd5PmROSZHlJzYa&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.8.0.exe",
+    "fallbackUrl": "https://drive.usercontent.google.com/download?id=1Z0DwG3qxIsuC9F7561hOMuUr4L5epC6T&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.8.0.exe",
     "isDirectExe": true,
-    "gdriveUrl": "https://drive.google.com/file/d/1bh8F1lbDzt8PmYtunxHjYmano5Xh38UW/view?usp=sharing",
+    "gdriveUrl": "https://drive.google.com/file/d/1xHAy_3URqiDJaxdyAVd5PmROSZHlJzYa/view?usp=sharing",
     "mediafireUrl": "https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO",
-    "sha256": "0d64c3c02a59425c793d1718e79c36eca2904345a0b755c716c7e9a3fcc03436",
-    "size": 148058799
+    "sha256": "7fcca47e6073d505511562821c84920fabaab0b8e620fdd46d7dbbb38343ada4",
+    "size": 148082988
   },
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1_r2wU8w2hnQ9XeIOVxOKufnbvH6mAuDj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.7.0.exe",
-  "sha256": "3cd29bef3fd7b8cf7c77c37715e33ff761b711fec0c5207d3e5f2ecb1aaa03f3"
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-o_58p42AWxss5p04O5AbodhBBj_TQNj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.8.0.exe",
+  "sha256": "ff7f153147858a3bac30321f30560a6298e3f3e10a4f8df9fce77c32dac75934"
 }
