@@ -3,202 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZENSSTUDIO — Portal Unduhan &amp; Update Resmi (v1.6.0)</title>
+  <title>ZENSSTUDIO v1.7.0 — Portal Unduhan &amp; Auto-Update Resmi</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --panel: #12161f;
-      --panel2: #181d29;
-      --border: rgba(255, 255, 255, 0.1);
-      --accent: #6366f1;
-      --sky: #38bdf8;
-      --green: #10b981;
-      --text: #f3f5fa;
+      color-scheme: dark;
+      --bg: #0b0e17;
+      --panel: #131826;
+      --panel-2: #181f30;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
       --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #38bdf8;
+      --ok: #34d399;
+      --mf: #0070f3;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.11), transparent 45%),
-        var(--bg);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.18), transparent 42%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 42%),
+                  var(--bg);
       color: var(--text);
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      padding: 32px 18px 48px;
-      display: flex;
-      justify-content: center;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      line-height: 1.55;
     }
-    .wrap { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; }
-    .hero {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(99, 102, 241, 0.22);
-      border: 1px solid rgba(99, 102, 241, 0.45);
-      color: #e0e7ff;
-    }
-    .pill.green {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
-    h1 { font-size: 26px; font-weight: 800; color: #ffffff; }
-    .sub { font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
-    .card h2 { font-size: 17px; font-weight: 800; color: #ffffff; }
-    .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 11px; }
-    .btn {
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      background: rgba(99, 102, 241, 0.14);
+      color: #c7d2fe;
+    }
+    .badge.ok {
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.12);
+      color: #a7f3d0;
+    }
+    h1 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+    p.lead { color: var(--muted); font-size: 14px; }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 16px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 700;
       text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 13px 14px;
+      border-radius: 11px;
+      color: #fff;
       border: 1px solid var(--border);
-      background: var(--panel2);
-      color: #ffffff;
-      transition: transform 0.12s ease, filter 0.12s ease;
+      background: var(--panel-2);
+      transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
     }
-    .btn:hover { transform: translateY(-1px); filter: brightness(1.1); border-color: var(--sky); }
-    .btn.mediafire { background: linear-gradient(90deg, #0284c7, #2563eb); border-color: rgba(56, 189, 248, 0.55); }
-    .btn.primary { background: linear-gradient(90deg, var(--accent), #4f46e5); border-color: transparent; }
-    .btn.drive { background: #162436; border-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
-    .btn.discord { background: #5865f2; border-color: transparent; }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(148, 163, 184, 0.4); filter: brightness(1.06); }
+    .btn.primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+    .btn.mf {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
     .meta-box {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #0a0c12;
+      background: #0d111c;
       border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
       font-size: 12.5px;
-      line-height: 1.65;
       color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
       word-break: break-all;
     }
-    .steps { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
-    .support-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 12px; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .feat {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .feat strong { display: block; color: #e2e8f0; font-size: 13.5px; margin-bottom: 4px; }
+    .feat span { color: var(--muted); font-size: 12.5px; }
+    ol.steps { padding-left: 20px; color: #cbd5e1; font-size: 13.5px; display: flex; flex-direction: column; gap: 6px; }
+    code {
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #e0f2fe;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .footer-links a { color: #7dd3fc; font-weight: 600; font-size: 13px; text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="badge-row">
-        <span class="pill" id="verPill">Versi Terbaru: v1.6.0</span>
-        <span class="pill green">SHA-256 Terverifikasi • MediaFire &amp; Drive Direct • Windows 10/11 &amp; Custom OS</span>
+  <main class="container">
+    <section class="card">
+      <div class="badges">
+        <span class="badge">Versi Terbaru: v1.7.0 (Wajib Update)</span>
+        <span class="badge ok">SHA-256 Terverifikasi • Aman Windows 10/11 &amp; Custom OS</span>
       </div>
-      <h1>ZENSSTUDIO — Portal Unduhan &amp; Update Resmi</h1>
-      <p class="sub">
-        Hanya menyediakan versi terbaru <strong>v1.6.0</strong> (link versi lama telah dibersihkan). Unduh langsung file Setup maupun Portable melalui <strong>Server Direct Cepat</strong>, <strong>MediaFire Resmi</strong>, maupun <strong>Google Drive Resmi</strong>. Pengguna versi <strong>v1.1.0 – v1.5.0</strong> cukup jalankan installer v1.6.0 tanpa uninstall.
+      <h1>ZENSSTUDIO v1.7.0 — All-In-One Pro Creator Suite</h1>
+      <p class="lead">
+        Seluruh pengguna versi lama (<strong>v1.1.0, v1.2.0, v1.3.0, v1.4.0, v1.5.0, maupun v1.6.0</strong>) wajib memperbarui ke
+        <strong>v1.7.0</strong> agar sinkronisasi lisensi, Anti-Buram TikTok/IG/YouTube, dan sistem Auto-Failover Mirror tetap berjalan mulus tanpa kendala.
       </p>
     </section>
 
     <section class="card">
-      <h2>Pilih Jalur Unduhan Resmi v1.6.0 (Setup · Portable · MediaFire · Google Drive)</h2>
-      <div class="dl-grid">
-        <a id="btnSetupDirect" class="btn primary" href="https://drive.usercontent.google.com/download?id=1VB_uok8E0epgmMxQ-QzsNFzUc_Dsc39i&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.6.0.exe">
-          ⬇ Unduh Setup v1.6.0 Langsung (158 MB)
+      <h2>Pilih Jalur Unduhan Resmi (Direct .EXE, MediaFire &amp; Google Drive)</h2>
+      <div class="btn-grid">
+        <a class="btn primary" href="https://drive.usercontent.google.com/download?id=1_r2wU8w2hnQ9XeIOVxOKufnbvH6mAuDj&amp;export=download&amp;confirm=t&amp;f=ZENSSTUDIO-Setup-1.7.0.exe" target="_blank" rel="noopener">
+          ⬇ Unduh Setup v1.7.0 (Installer)
         </a>
-        <a id="btnPortableDirect" class="btn" href="https://drive.usercontent.google.com/download?id=1cxJQh-oIO2PU5KvDL9kWnQBpEK8Rtmnk&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.6.0.exe">
-          📦 Unduh Portable v1.6.0 Langsung (141 MB)
-        </a>
-        <a id="btnMediafire" class="btn mediafire" href="https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO" target="_blank" rel="noopener">
+        <a class="btn mf" href="https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO" target="_blank" rel="noopener">
           🔥 Unduh via MediaFire Resmi
         </a>
-        <a id="btnDrive" class="btn drive" href="https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X" target="_blank" rel="noopener">
-          ☁ Buka Folder Google Drive v1.6.0
+        <a class="btn" href="https://drive.usercontent.google.com/download?id=1bh8F1lbDzt8PmYtunxHjYmano5Xh38UW&amp;export=download&amp;confirm=t&amp;f=ZENSSTUDIO-Portable-1.7.0.exe" target="_blank" rel="noopener">
+          📦 Unduh Portable v1.7.0 (Tanpa Install)
+        </a>
+        <a class="btn" href="https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X" target="_blank" rel="noopener">
+          ☁ Buka Folder Google Drive
         </a>
       </div>
-      <div class="meta-box" id="releaseMetaBox">
-        Memeriksa manifest terbaru dari server ZENSSTUDIO…
+
+      <div class="meta-box">
+        <div><strong>Versi Aktif:</strong> v1.7.0 (All-In-One Pro Creator Suite — Wajib Sinkron)</div>
+        <div><strong>Ukuran:</strong> Setup 166.4 MB (<code>166422396</code> byte) • Portable 148.0 MB (<code>148058799</code> byte)</div>
+        <div><strong>SHA-256 Setup:</strong> <code>3cd29bef3fd7b8cf7c77c37715e33ff761b711fec0c5207d3e5f2ecb1aaa03f3</code></div>
+        <div><strong>SHA-256 Portable:</strong> <code>0d64c3c02a59425c793d1718e79c36eca2904345a0b755c716c7e9a3fcc03436</code></div>
+        <div><strong>Mirror Rilis GitHub:</strong> <a style="color:#7dd3fc" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest" target="_blank" rel="noopener">github.com/harkanhadif-blip/hamaxplenger-update/releases/latest</a></div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Cara Update &amp; Aktivasi Open Ticket Discord</h2>
+      <h2>Apa yang Baru di ZENSSTUDIO v1.7.0?</h2>
+      <div class="feature-grid">
+        <div class="feat">
+          <strong>🔗 Gabung Multi-Klip &amp; Transisi Sinematik</strong>
+          <span>Satukan beberapa video berbeda ukuran/FPS otomatis ke 60 FPS lengkap dengan 8 efek transisi xfade + BGM Auto-Ducking.</span>
+        </div>
+        <div class="feat">
+          <strong>⚡ Smart Silence Cut &amp; Audio -14 LUFS</strong>
+          <span>Deteksi lalu potong jeda diam otomatis, ekstrak MP3 320kbps, plus mastering suara standar broadcast TikTok/YT.</span>
+        </div>
+        <div class="feat">
+          <strong>🚀 Velocity Curves, PiP Green Screen &amp; .SRT</strong>
+          <span>Kurva speed ramp 60/120 FPS, tempel video kedua (Chroma Key), subtitle .SRT, serta watermark gerak Anti-Reupload.</span>
+        </div>
+        <div class="feat">
+          <strong>🖼 Edit Foto 5K Split Slider &amp; Batch Logo</strong>
+          <span>Pratinjau geser Sebelum/Sesudah instan, resolusi hingga 5K (4:4:4 Q98), tempel logo PNG massal, &amp; thumbnail YT &lt; 2 MB.</span>
+        </div>
+        <div class="feat">
+          <strong>⭐ Preset Kreator &amp; Riwayat Ekspor</strong>
+          <span>Simpan racikan filter favorit sekali klik, cek perbandingan ukuran di tab Riwayat, dan bersihkan cache otomatis.</span>
+        </div>
+        <div class="feat">
+          <strong>✦ ZENS AI 4.0 &amp; Auto-Failover Mirror</strong>
+          <span>Asisten pintar mendeteksi spek GPU/RAM PC kamu secara langsung, didukung updater otomatis antar mirror yang lebih tangguh.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cara Update Manual yang Aman (Data &amp; Aktivasi Tetap Tersimpan)</h2>
       <ol class="steps">
-        <li>Klik <strong>Unduh Setup v1.6.0 Langsung</strong> (atau lewat <strong>MediaFire</strong> / <strong>Google Drive v1.6.0</strong>) untuk mendapatkan berkas terbaru.</li>
-        <li>Tutup ZENSSTUDIO versi lama terlebih dahulu, lalu jalankan file <code>ZENSSTUDIO-Setup-1.6.0.exe</code>.</li>
-        <li>Untuk pengguna baru: gabung ke server Discord kami lalu buat <strong>Open Ticket</strong> (role <code>tiktokhd</code>) untuk mendapatkan Kode Akses Generator (cukup 1× di PC Anda).</li>
+        <li>Klik <strong>Unduh Setup v1.7.0</strong> (atau pilih jalur <strong>MediaFire Resmi</strong> / <strong>Portable v1.7.0</strong>).</li>
+        <li>Tutup ZENSSTUDIO versi lama terlebih dahulu, lalu jalankan file <code>ZENSSTUDIO-Setup-1.7.0.exe</code>.</li>
+        <li>Installer memperbarui aplikasi otomatis ke <strong>v1.7.0</strong> tanpa menghapus aktivasi perangkat atau preset Anda.</li>
       </ol>
-    </section>
-
-    <section class="card">
-      <h2>Open Ticket Discord, Saran Fitur, atau Laporan Bug</h2>
-      <p class="sub">Seluruh kendala penggunaan, usul fitur update berikutnya, dan laporan bug dilayani lewat <strong>Open Ticket Discord</strong> atau email resmi developer:</p>
-      <div class="support-row">
-        <a class="btn discord" href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener">
-          💬 Discord Resmi (Buat Open Ticket · Role tiktokhd)
-        </a>
-        <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=harkanhadif%40gmail.com&su=Bantuan%20%2F%20Saran%20ZENSSTUDIO%20v1.6.0" target="_blank" rel="noopener">
-          ✉ Email: harkanhadif@gmail.com
-        </a>
-        <a class="btn" href="https://github.com/harkanhadif-blip/hamaxplenger-update/releases" target="_blank" rel="noopener">
-          📋 Rilis GitHub Terbaru
-        </a>
+      <div class="footer-links">
+        <a href="https://discord.com/invite/tRFFG6D3" target="_blank" rel="noopener">🎮 Discord Open Ticket (Kode Aktivasi, Saran, &amp; Bantuan)</a>
+        <a href="mailto:harkanhadif@gmail.com">✉ Email Developer: harkanhadif@gmail.com</a>
       </div>
     </section>
-  </div>
-
-  <script>
-    (function () {
-      const box = document.getElementById('releaseMetaBox');
-      const verPill = document.getElementById('verPill');
-      const btnMediafire = document.getElementById('btnMediafire');
-      const btnSetup = document.getElementById('btnSetupDirect');
-      const btnPort = document.getElementById('btnPortableDirect');
-      const btnDrive = document.getElementById('btnDrive');
-
-      fetch('./version.json?_t=' + Date.now())
-        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then((data) => {
-          const v = data.version || '1.6.0';
-          verPill.textContent = 'Versi Terbaru: v' + v;
-          if (data.mediafireUrl || (data.setup && data.setup.mediafireUrl)) {
-            btnMediafire.href = data.mediafireUrl || data.setup.mediafireUrl;
-          }
-          if (data.setup && data.setup.url) btnSetup.href = data.setup.url;
-          if (data.portable && data.portable.url) btnPort.href = data.portable.url;
-          if (data.gdriveUrl) btnDrive.href = data.gdriveUrl;
-
-          const lines = [
-            'Versi Aktif: v' + v + ' (Wajib Sinkron — Hanya Versi Terbaru)',
-            'Catatan Rilis: ' + (data.notes || '-'),
-            data.mediafireUrl ? ('MediaFire Resmi: ' + data.mediafireUrl) : '',
-            data.setup && data.setup.sha256 ? ('SHA-256 Setup: ' + data.setup.sha256) : '',
-            data.portable && data.portable.sha256 ? ('SHA-256 Portable: ' + data.portable.sha256) : '',
-            data.setup && data.setup.gdriveUrl ? ('Google Drive Setup: ' + data.setup.gdriveUrl) : '',
-            data.portable && data.portable.gdriveUrl ? ('Google Drive Portable: ' + data.portable.gdriveUrl) : ''
-          ].filter(Boolean);
-          box.innerHTML = lines.map((l) => l.replace(/</g, '&lt;')).join('<br>');
-        })
-        .catch(() => {
-          box.textContent = 'Versi terbaru v1.6.0 siap diunduh melalui tombol Unduh Langsung, MediaFire, atau Google Drive di atas.';
-        });
-    })();
-  </script>
+  </main>
 </body>
 </html>
