@@ -1,36 +1,40 @@
 {
-  "version": "1.8.0",
-  "minAllowedVersion": "1.8.0",
+  "version": "1.9.0",
+  "minAllowedVersion": "1.9.0",
   "mandatory": true,
   "isDirectExe": true,
+  "asarSha256": "7e70d9c9206568068b46c6f3b8eec33ef7173fa7a37d75fa32a57fa47a2a4f73",
+  "telemetryBaseUrl": "https://ntfy.sh",
+  "telemetryStreamTopic": "zens_tlm_fcd66fdaf0e2d1320fffd05abb54d34a",
+  "telemetryControlTopic": "zens_ctl_8b49e1c207a54f3d962e10c84b7a53e9",
   "revokedHwids": [],
-  "publishedAt": "2026-12-06T17:00:19.118Z",
-  "notes": "Pembaruan wajib ZENSSTUDIO v1.8.0 (Ultimate Pro Creator Suite) — Auto HDR-to-SDR Tone-Mapping iPhone, Codec HEVC H.265, 3D LUT Sinema (.CUBE), Real Audio Beat-Sync BPM, Streamer Split 9:16, Subtitle Karaoke Per-Kata & Auto-Caption Suara, Multi-Export 3 Platform, HTTP Range 206 Resume Updater, & Keamanan Ed25519 Per-HWID. Seluruh pengguna versi lama wajib update dan login ulang memakai Kode Akses Baru v1.8.0 via Open Ticket Discord.",
+  "publishedAt": "2026-12-06T17:50:39.663Z",
+  "notes": "Pembaruan wajib ZENSSTUDIO v1.9.0 — Dilengkapi 5-Lapis Anti-Tamper Shield (C++ Electron Fuses, Ed25519 Source & Binary Manifest, Sentinel Cross-Module, Runtime DevTools Lock, & Verifikasi ASAR Online), Live Device Monitor Terenkripsi X25519, serta Suite Pro Creator lengkap (Auto HDR-to-SDR iPhone, Codec HEVC H.265, 3D LUT .CUBE, Audio Beat-Sync BPM, Streamer Split 9:16, Karaoke Per-Kata, Multi-Export 3 Platform, & HTTP Range 206 Resume).",
   "gdriveUrl": "https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X",
   "mediafireUrl": "https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO",
   "webPortalUrl": "https://harkanhadif-blip.github.io/hamaxplenger-update/",
   "githubReleaseUrl": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest",
   "supportEmail": "harkanhadif@gmail.com",
   "setup": {
-    "file": "ZENSSTUDIO-Setup-1.8.0.exe",
-    "url": "https://drive.usercontent.google.com/download?id=1-o_58p42AWxss5p04O5AbodhBBj_TQNj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.8.0.exe",
-    "fallbackUrl": "https://drive.usercontent.google.com/download?id=18q0gMaDrv3gW8IHi-iFK6Ole1J548nwU&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.8.0.exe",
+    "file": "ZENSSTUDIO-Setup-1.9.0.exe",
+    "url": "https://drive.usercontent.google.com/download?id=1QtAnSX63dvxY2e4AHn9au_opFsb1MENj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.9.0.exe",
+    "fallbackUrl": "https://drive.usercontent.google.com/download?id=1I942utykl7Sn4m1FWqYYEVSg9VKMH9_h&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.9.0.exe",
     "isDirectExe": true,
-    "gdriveUrl": "https://drive.google.com/file/d/1-o_58p42AWxss5p04O5AbodhBBj_TQNj/view?usp=sharing",
+    "gdriveUrl": "https://drive.usercontent.google.com/download?id=1QtAnSX63dvxY2e4AHn9au_opFsb1MENj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.9.0.exe",
     "mediafireUrl": "https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO",
-    "sha256": "ff7f153147858a3bac30321f30560a6298e3f3e10a4f8df9fce77c32dac75934",
-    "size": 166430349
+    "sha256": "0e465288e667d9fa9e53569a77e3fa2c210b931c2943fa0568ddf984d5c7325d",
+    "size": 166441437
   },
   "portable": {
-    "file": "ZENSSTUDIO-Portable-1.8.0.exe",
-    "url": "https://drive.usercontent.google.com/download?id=1xHAy_3URqiDJaxdyAVd5PmROSZHlJzYa&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.8.0.exe",
-    "fallbackUrl": "https://drive.usercontent.google.com/download?id=1Z0DwG3qxIsuC9F7561hOMuUr4L5epC6T&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.8.0.exe",
+    "file": "ZENSSTUDIO-Portable-1.9.0.exe",
+    "url": "https://drive.usercontent.google.com/download?id=1Ajh9BLu0fyVCre4X32SjYHTC_e70kziV&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.9.0.exe",
+    "fallbackUrl": "https://drive.usercontent.google.com/download?id=1PepCD-s4atoD0n2nhgAU6yaTOINlMVBa&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.9.0.exe",
     "isDirectExe": true,
-    "gdriveUrl": "https://drive.google.com/file/d/1xHAy_3URqiDJaxdyAVd5PmROSZHlJzYa/view?usp=sharing",
+    "gdriveUrl": "https://drive.usercontent.google.com/download?id=1Ajh9BLu0fyVCre4X32SjYHTC_e70kziV&export=download&confirm=t&f=ZENSSTUDIO-Portable-1.9.0.exe",
     "mediafireUrl": "https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO",
-    "sha256": "7fcca47e6073d505511562821c84920fabaab0b8e620fdd46d7dbbb38343ada4",
-    "size": 148082988
+    "sha256": "7ea2303383616c23fbc4d43b824aeed71ee18fc48b3561627b98e6969db2481e",
+    "size": 148088814
   },
-  "downloadUrl": "https://drive.usercontent.google.com/download?id=1-o_58p42AWxss5p04O5AbodhBBj_TQNj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.8.0.exe",
-  "sha256": "ff7f153147858a3bac30321f30560a6298e3f3e10a4f8df9fce77c32dac75934"
+  "downloadUrl": "https://drive.usercontent.google.com/download?id=1QtAnSX63dvxY2e4AHn9au_opFsb1MENj&export=download&confirm=t&f=ZENSSTUDIO-Setup-1.9.0.exe",
+  "sha256": "0e465288e667d9fa9e53569a77e3fa2c210b931c2943fa0568ddf984d5c7325d"
 }
