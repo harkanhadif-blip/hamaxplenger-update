@@ -1,19 +1,20 @@
-# ZENSSTUDIO v2.0.0 — Enterprise Anti-Crack 7-Lapis, Dual-Tier Admin Pro & Auto Viral Clipper
+# ZENSSTUDIO v2.1.0 — Studio Video & Foto 5K UHD + ZENS AI 7.0 Ultra
 
-Aplikasi desktop komersial resmi untuk mengolah video dan foto **Zero-Noise** anti-buram di **TikTok**, **Instagram Reels/Feed**, serta **YouTube 2K/4K** (`60–120 FPS`), kini ditingkatkan ke **v2.0.0** dengan **Proteksi 7-Lapis Anti-Crack Shield**, **Pemisahan Mode Admin Pro (Sewa via Discord Open Ticket)** vs **Mode Developer Hardware-Locked**, **Mode Auto Viral Clipper AI**, serta antarmuka ikon vektor kompak 48px dengan asisten **ZENS AI 6.0**.
+Aplikasi desktop resmi untuk mengolah video dan foto **Zero-Noise** anti-kompresi di **TikTok**, **Instagram Reels/Feed**, serta **YouTube 2K/4K** (`60–120 FPS`). Kini hadir dalam **v2.1.0** dengan tampilan **Unified 2-Row Studio Header** yang rapi, **Anti-Reupload Multi-Perangkat iPhone & Android Acak**, filter siaran baru **Deflicker + Deband + Audio 3D Spatial Stereo**, asisten **ZENS AI 7.0 Ultra (4 Tab)**, serta perlindungan sistem dan lisensi resmi yang semakin stabil.
 
-## Pembaruan Keamanan & Fitur ZENSSTUDIO v2.0.0
-- **7-Lapis Enterprise Anti-Crack Shield:** Perlindungan C++ Electron Fuses (`RunAsNode=0`, `EnableNodeOptions=0`, `EmbeddedAsarIntegrity=1`, `OnlyLoadAppFromAsar=1`), Manifest Ed25519 (`sha256` + ukuran byte) biner & source, Canary fungsi native kriptografi, Guard jam mundur anti-rollback (DPAPI + waktu server HTTPS), verifikasi `app.asar` online, & laporan insiden real-time terenkripsi X25519.
-- **Pemisahan Mode Admin Pro (Sewa) vs Mode Developer Eksklusif:** Pengguna dapat menyewa lisensi **VIP** maupun **Mode Admin Pro** melalui **Admin di Discord Open Ticket** (dengan token terdelegasi Ed25519 atau token cadangan terkunci 1 perangkat). Mode Developer (monitor IP publik/Geo/ISP, spesifikasi lengkap, riwayat login, logout paksa jarak jauh, broadcast live, & jejak forensik penuh) terkunci secara kriptografis hanya untuk 1 perangkat utama Developer.
-- **Mode Auto Viral Clipper 9:16 + Proof of Quality:** Pindai video panjang (`scdet + RMS`) otomatis untuk mengekspor kumpulan klip 9:16 terbaik lengkap dengan Hook Header, Watch-Time Progress Bar, & segel kualitas (`LUFS · FPS · Drop 0`).
-- **Deep Engine Video/Audio v2.0.0:** **2-Pass Gimbal Stabilizer (`vidstab`)**, **Optical Flow Slow-Mo**, **Black-Bar Auto Crop**, **Sensor Blur (`delogo`)**, **Dynamic Punch-In Zoom**, **Audio Studio Podcast FFT**, dan **Voice Changer Formant**.
-- **Suite Creator Pro Lengkap & Jejak Forensik X25519:** Auto HDR-to-SDR iPhone, Codec HEVC H.265, Streamer Split 9:16, 3D LUT `.CUBE`, Real Beat-Sync BPM, Karaoke Per-Kata `.ASS`, Multi-Export 3 Platform, Edit Foto 5K Master Split, serta verifikasi keaslian berkas ekspor (`Forensic Seal`).
+## Fitur Unggulan ZENSSTUDIO v2.1.0
+- **Tampilan Studio Baru & Asisten ZENS AI 7.0 Ultra (4 Tab):** Header 2-baris terpadu bebas tumpang tindih dengan pemilih profil perangkat instan, indikator status lisensi langsung, pemilih **Tone Hook**, tombol **📌 Pasang Hook 1-Klik ke Header Video & Auto Clipper**, serta **Tab 4 Ide Konten FYP** untuk 10 kategori niche kreator.
+- **Anti-Reupload Pintar Multi-Perangkat (iPhone & Android):** Tidak terpaku pada satu tipe HP — otomatis merotasi profil metadata realistis di berbagai seri iPhone (13/14/15/16 Pro & Pro Max) serta flagship Android (Samsung S24/S25 Ultra, Xiaomi 14 Ultra, Google Pixel 9 Pro, ASUS ROG Phone 8, Vivo X100 Pro) maupun kamera ProRAW.
+- **Kualitas Gambar Lebih Bersih (Deflicker + Deband + HDR iPhone):** Hilangkan kedipan lampu LED ruangan (*Deflicker*), haluskan gradasi langit atau adegan gelap bebas garis patah (*Deband*), lengkapi dengan Auto HDR-to-SDR, Codec HEVC H.265, & 3D LUT `.CUBE`.
+- **Audio Broadcast 3D Spatial Stereo (-14 LUFS):** Tambah kedalaman ruang suara lebar ala headset flagship untuk AMV, cinematics, maupun review, atau gunakan mode Studio Podcast FFT & Voice Changer.
+- **Mode Auto Viral Clipper 9:16 + Proof of Quality:** Pindai video panjang otomatis untuk menghasilkan kumpulan klip pendek siap upload lengkap dengan Hook Header, Watch-Time Progress Bar, Split Streamer 9:16, & Smart Silence Cut.
+- **Suite Editor & Foto 5K Lengkap:** 2-Pass Gimbal Stabilizer, Optical Flow Slow-Mo, Black-Bar Auto Crop, Sensor Blur, Real Beat-Sync BPM, Karaoke Per-Kata `.ASS`, Multi-Export 3 Platform, Gabung Klip `xfade` + BGM Auto-Ducking, serta Edit Foto 5K Split Slider.
 
-## Sewa Lisensi, Unduhan & Bantuan Resmi
-- **Sewa Lisensi & Mode Admin Pro (Discord Open Ticket):** https://discord.gg/YRcPknu5H4
+## Lisensi Resmi, Bot Discord 24/7 & Unduhan
+- **Aktivasi, Open Ticket & Sewa Lisensi Resmi (Bot Discord Aktif 24/7):** https://discord.gg/YRcPknu5H4
 - **Portal Unduhan Resmi:** https://harkanhadif-blip.github.io/hamaxplenger-update/
 - **Mirror MediaFire:** https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO
 - **Kontak Saran / Bug / Kendala:** `harkanhadif@gmail.com`
 
 ## Panduan Windows SmartScreen
-Jika muncul peringatan biru *"Windows protected your PC"* saat menjalankan installer pertama kali, klik **"More info"** lalu klik **"Run anyway"**. Seluruh berkas diverifikasi dengan hash SHA-256 resmi di portal.
+Jika Windows 10/11 menampilkan peringatan biru *"Windows protected your PC"* saat menjalankan installer pertama kali, klik **"More info"** lalu klik **"Run anyway"**. Seluruh berkas rilis diverifikasi melalui hash SHA-256 resmi yang tercantum di portal unduhan.
