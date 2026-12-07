@@ -1,19 +1,18 @@
-# ZENSSTUDIO v1.9.0 — Pro Creator Suite + 5-Lapis Anti-Tamper Shield (TikTok · IG · YouTube)
+# ZENSSTUDIO v2.0.0 — Enterprise Anti-Crack 7-Lapis, Dual-Tier Admin Pro & Auto Viral Clipper
 
-Aplikasi desktop komersial resmi untuk mengolah video dan foto **Zero-Noise** anti-buram di **TikTok**, **Instagram Reels/Feed**, serta **YouTube 2K/4K** (`60–120 FPS`), kini diperkuat **5-Lapis Anti-Tamper Shield** (C++ Electron Fuses, Ed25519 Source & Binary Integrity, Sentinel Cross-Module, Runtime DevTools Lock, & Verifikasi `app.asar` Online), **HTTP Range 206 Resume Updater**, aktivasi **Ed25519 Per-HWID**, dan asisten **ZENS AI 5.5**.
+Aplikasi desktop komersial resmi untuk mengolah video dan foto **Zero-Noise** anti-buram di **TikTok**, **Instagram Reels/Feed**, serta **YouTube 2K/4K** (`60–120 FPS`), kini ditingkatkan ke **v2.0.0** dengan **Proteksi 7-Lapis Anti-Crack Shield**, **Pemisahan Mode Admin Pro (Sewa via Discord Open Ticket)** vs **Mode Developer Hardware-Locked**, **Mode Auto Viral Clipper AI**, serta antarmuka ikon vektor kompak 48px dengan asisten **ZENS AI 6.0**.
 
-## Pembaruan Keamanan & Fitur ZENSSTUDIO v1.9.0
-- **5-Lapis Anti-Tamper Shield & C++ Electron Fuses:** Melindungi seluruh biner FFmpeg (`9/9`), source code (`src/`), dan `app.asar` dengan tanda tangan digital **Ed25519** serta fuse C++ Chromium/Electron (`RunAsNode=0`, `EnableNodeOptions=0`, `EmbeddedAsarIntegrity=1`, `OnlyLoadAppFromAsar=1`).
-- **Auto HDR-to-SDR Tone-Mapping (Anti-Silau iPhone) & Codec HEVC H.265:** Deteksi otomatis rekaman 10-bit HLG/Dolby Vision (`BT.2020 -> BT.709`) agar warna tetap pekat, plus opsi **HEVC (`hvc1`)** 35% lebih hemat ukuran.
-- **Multi-Export 3 Platform Sekaligus:** Sekali render langsung mengekspor 3 format optimal (`TikTok 9:16 1080p`, `IG Feed 4:5 1080p`, `YouTube 16:9 1440p`).
-- **Streamer Split 9:16 + 3D LUT Sinema (`.CUBE`):** Layout **Facecam (Atas) + Gameplay (Bawah)** vertikal secara instan, serta LUT bawaan atau impor file `.CUBE` kustom di Video maupun Foto.
-- **Real Audio Beat-Sync BPM + Auto-Caption & Karaoke Per-Kata:** Pindai ketukan bass BPM otomatis (`⚡ Kilat Pas Beat` + `🎧 Sync BPM`), subtitle selaras suara atau sorot kata aktif (**Karaoke Kuning / Neon**), Smart Silence Remover, Velocity Curves, PiP Green Screen, `-14 LUFS` Auto-Ducking, & Ekstrak MP3 320kbps.
-- **Edit Foto Pro (Bawaan s/d 5K Master):** Split Slider Before/After, Batch Logo PNG Transparan, 3D LUT `.CUBE`, Photoshop Grading + 24 Filter, dan mode `< 2 MB` aman Thumbnail YouTube.
+## Pembaruan Keamanan & Fitur ZENSSTUDIO v2.0.0
+- **7-Lapis Enterprise Anti-Crack Shield:** Perlindungan C++ Electron Fuses (`RunAsNode=0`, `EnableNodeOptions=0`, `EmbeddedAsarIntegrity=1`, `OnlyLoadAppFromAsar=1`), Manifest Ed25519 (`sha256` + ukuran byte) biner & source, Canary fungsi native kriptografi, Guard jam mundur anti-rollback (DPAPI + waktu server HTTPS), verifikasi `app.asar` online, & laporan insiden real-time terenkripsi X25519.
+- **Pemisahan Mode Admin Pro (Sewa) vs Mode Developer Eksklusif:** Pengguna dapat menyewa lisensi **VIP** maupun **Mode Admin Pro** melalui **Admin di Discord Open Ticket** (dengan token terdelegasi Ed25519 atau token cadangan terkunci 1 perangkat). Mode Developer (monitor IP publik/Geo/ISP, spesifikasi lengkap, riwayat login, logout paksa jarak jauh, broadcast live, & jejak forensik penuh) terkunci secara kriptografis hanya untuk 1 perangkat utama Developer.
+- **Mode Auto Viral Clipper 9:16 + Proof of Quality:** Pindai video panjang (`scdet + RMS`) otomatis untuk mengekspor kumpulan klip 9:16 terbaik lengkap dengan Hook Header, Watch-Time Progress Bar, & segel kualitas (`LUFS · FPS · Drop 0`).
+- **Deep Engine Video/Audio v2.0.0:** **2-Pass Gimbal Stabilizer (`vidstab`)**, **Optical Flow Slow-Mo**, **Black-Bar Auto Crop**, **Sensor Blur (`delogo`)**, **Dynamic Punch-In Zoom**, **Audio Studio Podcast FFT**, dan **Voice Changer Formant**.
+- **Suite Creator Pro Lengkap & Jejak Forensik X25519:** Auto HDR-to-SDR iPhone, Codec HEVC H.265, Streamer Split 9:16, 3D LUT `.CUBE`, Real Beat-Sync BPM, Karaoke Per-Kata `.ASS`, Multi-Export 3 Platform, Edit Foto 5K Master Split, serta verifikasi keaslian berkas ekspor (`Forensic Seal`).
 
-## Unduhan & Bantuan Resmi
+## Sewa Lisensi, Unduhan & Bantuan Resmi
+- **Sewa Lisensi & Mode Admin Pro (Discord Open Ticket):** https://discord.gg/YRcPknu5H4
 - **Portal Unduhan Resmi:** https://harkanhadif-blip.github.io/hamaxplenger-update/
 - **Mirror MediaFire:** https://www.mediafire.com/folder/hf5us85l3ibdg/ZENSSTUDIO
-- **Discord Open Ticket (Permanen):** https://discord.gg/YRcPknu5H4
 - **Kontak Saran / Bug / Kendala:** `harkanhadif@gmail.com`
 
 ## Panduan Windows SmartScreen
