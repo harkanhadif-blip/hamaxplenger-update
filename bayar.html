@@ -213,6 +213,14 @@
             <label for="hwidOptInput">HWID PC (Opsional — kosongkan agar dapat Kode Random 1-PC)</label>
             <input id="hwidOptInput" class="input" maxlength="20" placeholder="Kosongkan = Kode Random 1-PC | ZENS-XXXXXXXX">
           </div>
+          <div class="field">
+            <label for="couponOptInput">Kode Promo / Kupon Diskon (Opsional)</label>
+            <div style="display:flex;gap:8px;">
+              <input id="couponOptInput" class="input" maxlength="24" placeholder="Contoh: PROMO20" style="text-transform:uppercase;">
+              <button type="button" id="checkCouponBtn" class="btn sky sm" style="white-space:nowrap;">🎟️ Cek Promo</button>
+            </div>
+            <div id="couponStatusMsg" style="font-size:12px;min-height:16px;"></div>
+          </div>
         </div>
         <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
           <button id="createBtn" type="submit" class="btn primary">💳 Buat Invoice & Tampilkan Rekening</button>
@@ -424,10 +432,34 @@
       });
     }
 
+    async function checkPromoPreview() {
+      var code = $('couponOptInput').value.trim();
+      var msg = $('couponStatusMsg');
+      if (!code) { msg.textContent = ''; return; }
+      msg.style.color = '#94a3b8';
+      msg.textContent = 'Memeriksa kode promo…';
+      try {
+        var d = await apiCall('/api/coupons/check?code=' + encodeURIComponent(code) + '&pkg=' + encodeURIComponent(selectedPkg));
+        if (!d.ok) {
+          msg.style.color = '#fb7185';
+          msg.textContent = '✖ ' + (d.error || 'Kode promo tidak valid.');
+        } else if (d.applied) {
+          msg.style.color = '#34d399';
+          msg.textContent = '✔ Promo ' + d.couponCode + ' aktif: Hemat Rp ' + Number(d.discount).toLocaleString('id-ID') + ' → Harga Dasar Rp ' + Number(d.finalBase).toLocaleString('id-ID') + '!';
+        }
+      } catch (err) {
+        msg.style.color = '#fb7185';
+        msg.textContent = err.message || 'Gagal cek promo.';
+      }
+    }
+
+    $('checkCouponBtn').addEventListener('click', checkPromoPreview);
+
     document.querySelectorAll('.pkg-card').forEach(function (btn) {
       btn.addEventListener('click', function () {
         selectedPkg = btn.dataset.pkg;
         document.querySelectorAll('.pkg-card').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        if ($('couponOptInput').value.trim()) checkPromoPreview();
       });
     });
 
@@ -441,7 +473,10 @@
         $('payNameLbl').textContent = o.payTo.accountName;
       }
       $('invAmountLbl').textContent = 'Rp ' + Number(o.uniqueAmount).toLocaleString('id-ID');
-      $('invPkgSummary').textContent = o.packageLabel + ' • Harga Dasar Rp ' + Number(o.basePrice).toLocaleString('id-ID') + ' + Kode Unik ' + o.uniqueCode;
+      var promoPart = o.couponCode && o.discountAmount
+        ? ' • Promo ' + o.couponCode + ' (-Rp ' + Number(o.discountAmount).toLocaleString('id-ID') + ')'
+        : '';
+      $('invPkgSummary').textContent = o.packageLabel + promoPart + ' • Harga Dasar Rp ' + Number(o.basePrice).toLocaleString('id-ID') + ' + Kode Unik ' + o.uniqueCode;
       $('invBuyerNote').textContent = o.discordUserId
         ? '📬 Kode lisensi akan dikirim otomatis ke DM Discord ' + (o.discordTag || '') + ' setelah dana terverifikasi.'
         : 'Kode lisensi akan tampil di halaman ini setelah dana terverifikasi.';
@@ -508,7 +543,7 @@
       btn.disabled = true;
       btn.textContent = 'Membuat Invoice…';
       try {
-        var payload = { packageKey: selectedPkg, hwid: $('hwidOptInput').value.trim() };
+        var payload = { packageKey: selectedPkg, hwid: $('hwidOptInput').value.trim(), couponCode: $('couponOptInput').value.trim() };
         if (buyer.session) payload.session = buyer.session; else payload.discordUser = buyer.lookupName;
         var d = await apiCall('/api/orders/create', {
           method: 'POST',
