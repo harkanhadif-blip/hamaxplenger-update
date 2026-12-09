@@ -183,8 +183,8 @@
       <h2>2. Hubungkan Akun Discord (tujuan pengiriman kode)</h2>
       <div id="whoEmpty">
         <div id="oauthWrap" class="hidden">
-          <button type="button" id="oauthBtn" class="btn discord">🎮 Masuk dengan Discord</button>
-          <div class="divider">atau cari username</div>
+          <button type="button" id="oauthBtn" class="btn discord">🎮 Masuk dengan Discord (1 Klik)</button>
+          <div class="divider">atau cari username manual</div>
         </div>
         <div class="form-grid">
           <div class="field">
@@ -316,7 +316,7 @@
       pages: 'https://zensstudio-bayar.pages.dev',
       worker: 'https://zensstudio-bot.zensstudio-cloud.workers.dev',
       clientId: '1579425719925088289',
-      oauth: false,
+      oauth: true,
       invite: 'https://discord.gg/YRcPknu5H4'
     };
     var selectedPkg = '30d';
@@ -424,10 +424,39 @@
 
     $('whoChangeBtn').addEventListener('click', function () { saveBuyer(null); });
 
+    function b64UrlBytes(bytes) {
+      var bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).split('+').join('-').split('/').join('_').replace(/=+$/, '');
+    }
+
     if (CFG.oauth) {
       $('oauthWrap').classList.remove('hidden');
-      $('oauthBtn').addEventListener('click', function () {
-        var u = 'https://discord.com/oauth2/authorize?client_id=' + CFG.clientId + '&response_type=token&scope=identify&prompt=none&redirect_uri=' + encodeURIComponent(oauthRedirectUri());
+      $('oauthBtn').addEventListener('click', async function () {
+        var redir = oauthRedirectUri();
+        var rnd = new Uint8Array(32);
+        crypto.getRandomValues(rnd);
+        var verifier = b64UrlBytes(rnd);
+        var stBytes = new Uint8Array(12);
+        crypto.getRandomValues(stBytes);
+        var state = b64UrlBytes(stBytes);
+        var digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+        var challenge = b64UrlBytes(new Uint8Array(digest));
+        try {
+          sessionStorage.setItem('zens_pkce', JSON.stringify({
+            v: verifier,
+            s: state,
+            r: redir,
+            pkg: selectedPkg,
+            cp: $('couponOptInput').value.trim()
+          }));
+        } catch (_) {}
+        var u = 'https://discord.com/oauth2/authorize?client_id=' + CFG.clientId +
+          '&response_type=code&scope=identify' +
+          '&code_challenge=' + encodeURIComponent(challenge) +
+          '&code_challenge_method=S256' +
+          '&state=' + encodeURIComponent(state) +
+          '&redirect_uri=' + encodeURIComponent(redir);
         window.location.href = u;
       });
     }
@@ -628,6 +657,41 @@
 
     (async function init() {
       try { var sb = JSON.parse(sessionStorage.getItem('zens_buyer') || 'null'); if (sb && sb.member) buyer = sb; } catch (_) {}
+      var qs0 = new URLSearchParams(window.location.search);
+      var oauthCode = qs0.get('code');
+      var oauthErr = qs0.get('error');
+      if (oauthCode || oauthErr) {
+        var pkce = null;
+        try { pkce = JSON.parse(sessionStorage.getItem('zens_pkce') || 'null'); sessionStorage.removeItem('zens_pkce'); } catch (_) {}
+        var cleanQs = new URLSearchParams(window.location.search);
+        cleanQs.delete('code'); cleanQs.delete('state'); cleanQs.delete('error'); cleanQs.delete('error_description');
+        var cleanSearch = cleanQs.toString();
+        history.replaceState(null, '', window.location.pathname + (cleanSearch ? '?' + cleanSearch : ''));
+        if (pkce && pkce.pkg && document.querySelector('.pkg-card[data-pkg="' + pkce.pkg + '"]')) {
+          document.querySelector('.pkg-card[data-pkg="' + pkce.pkg + '"]').click();
+        }
+        if (pkce && pkce.cp) { $('couponOptInput').value = pkce.cp; checkPromoPreview(); }
+        if (oauthErr) {
+          $('lookupResult').appendChild(el('span', { class: 'err', text: 'Login Discord dibatalkan. Anda juga bisa mencari username Discord di bawah.' }));
+        } else if (!pkce || !pkce.v || (pkce.s && qs0.get('state') !== pkce.s)) {
+          $('lookupResult').appendChild(el('span', { class: 'err', text: 'Sesi login Discord kedaluwarsa, silakan klik Masuk dengan Discord sekali lagi.' }));
+        } else {
+          $('lookupResult').textContent = 'Memverifikasi akun Discord Anda…';
+          try {
+            var dc = await apiCall('/api/auth/discord', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ code: oauthCode, codeVerifier: pkce.v, redirectUri: pkce.r || oauthRedirectUri() })
+            });
+            $('lookupResult').textContent = '';
+            if (dc.ok) saveBuyer({ member: dc.user, session: dc.session });
+            else $('lookupResult').appendChild(el('span', { class: 'err', text: dc.error || 'Login Discord gagal.' }));
+          } catch (err) {
+            $('lookupResult').textContent = '';
+            $('lookupResult').appendChild(el('span', { class: 'err', text: err.message }));
+          }
+        }
+      }
       var hash = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
       var at = hash.get('access_token');
       if (at) {
