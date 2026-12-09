@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZENSSTUDIO — Beli &amp; Deposit Lisensi Otomatis 24/7 (SeaBank)</title>
+  <title>ZENSSTUDIO — Beli Lisensi Otomatis 24/7 (Kode via DM Discord)</title>
   <style>
     :root {
       color-scheme: dark;
@@ -109,26 +109,37 @@
     .toast { font-size: 12.5px; color: var(--ok); font-weight: 700; min-height: 18px; }
     .err { font-size: 12.5px; color: var(--danger); font-weight: 700; }
   </style>
+  <style>
+    .who-box { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#0a0e18; border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+    .who-box img { width:40px; height:40px; border-radius:50%; border:2px solid rgba(99,102,241,.6); }
+    .who-name { font-weight:800; font-size:14px; }
+    .who-sub { font-size:12px; color:var(--muted); }
+    .btn.discord { background:linear-gradient(135deg,#5865f2,#4752c4); border-color:rgba(88,101,242,.6); }
+    .divider { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:12px; margin:10px 0; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--border); }
+    .note-ok { font-size:12.5px; color:#a7f3d0; background:rgba(16,185,129,.10); border:1px solid rgba(52,211,153,.35); border-radius:9px; padding:8px 11px; }
+  </style>
 </head>
 <body>
   <main class="wrap">
     <section class="card">
       <div class="badges">
-        <span class="badge ok">● SISTEM DEPOSIT AKTIF 24/7 (CLOUD 24 JAM)</span>
-        <span class="badge">Jalur Utama Anti-Blokir ISP</span>
-        <span class="badge">Khusus Transfer SeaBank Resmi</span>
-        <span class="badge">ZENSSTUDIO v2.2.0</span>
+        <span class="badge ok">● SISTEM PEMBAYARAN AKTIF 24/7</span>
+        <span class="badge">Kode Otomatis via DM Discord</span>
+        <span class="badge">ZENSSTUDIO v2.2.1</span>
       </div>
-      <h1>Deposit SeaBank &amp; Lisensi Otomatis ZENSSTUDIO (24/7)</h1>
+      <h1>Beli Lisensi ZENSSTUDIO Otomatis (24/7)</h1>
       <p class="lead">
-        Beli lisensi <strong>1 Hari, 7 Hari, 30 Hari, atau VIP</strong> langsung dari sini kapan saja meskipun admin/laptop sedang offline.
-        Setelah transfer sesuai nominal unik ke <strong>SEABANK 901997802454 (Andika Ardiansyah)</strong>, kode lisensi langsung muncul otomatis di halaman ini.
+        Pilih paket, hubungkan akun Discord Anda, lalu buat invoice. Nomor rekening & nominal unik muncul di invoice Anda.
+        Setelah transfer terverifikasi, <strong>kode lisensi otomatis dikirim ke DM Discord Anda</strong> dan juga tampil di halaman ini — meskipun admin sedang offline.
       </p>
       <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--muted);">
         <span>Jalur Cadangan:</span>
-        <a href="https://zensstudio-bayar.pages.dev/bayar" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Mirror 2 (zensstudio-bayar.pages.dev)</a>
+        <a href="https://zensstudio-bayar.pages.dev/bayar" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Mirror 2</a>
         <span>•</span>
         <a href="https://harkanhadif-blip.github.io/hamaxplenger-update/" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Portal Unduhan Resmi</a>
+        <span>•</span>
+        <a href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Server Discord</a>
       </div>
     </section>
 
@@ -164,24 +175,47 @@
       <div class="adminpro-box" style="margin-bottom:14px;">
         <div>
           <strong style="color:#fde68a;display:block;font-size:13.5px;">🛡️ Ingin Sewa Mode Admin Pro (Privasi / Rahasia)?</strong>
-          <span style="color:#cbd5e1;font-size:12px;">Harga &amp; sewa Mode Admin Pro bersifat privasi — wajib menghubungi Admin langsung lewat Discord Open Ticket.</span>
+          <span style="color:#cbd5e1;font-size:12px;">Harga & sewa Mode Admin Pro bersifat privasi — wajib menghubungi Admin langsung lewat Discord Open Ticket.</span>
         </div>
         <a class="btn sky sm" href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener">🎟️ Hubungi Admin (Open Ticket)</a>
       </div>
 
-      <form id="createOrderForm">
+      <h2>2. Hubungkan Akun Discord (tujuan pengiriman kode)</h2>
+      <div id="whoEmpty">
+        <div id="oauthWrap" class="hidden">
+          <button type="button" id="oauthBtn" class="btn discord">🎮 Masuk dengan Discord</button>
+          <div class="divider">atau cari username</div>
+        </div>
         <div class="form-grid">
           <div class="field">
-            <label for="discordTagInput">Username Discord / WhatsApp (Wajib)</label>
-            <input id="discordTagInput" class="input" required maxlength="60" placeholder="Contoh: zenkreatif#1234 atau @username">
+            <label for="discordUserInput">Username Discord (wajib sudah gabung server ZENSSTUDIO)</label>
+            <input id="discordUserInput" class="input" maxlength="40" placeholder="Contoh: zenkreatif (tanpa @)">
           </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="button" id="lookupUserBtn" class="btn sky">🔎 Cari Akun Saya</button>
+          </div>
+        </div>
+        <div id="lookupResult" style="margin-top:10px;"></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">Belum gabung? <a href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Gabung server Discord</a> dulu agar bot bisa mengirim DM.</div>
+      </div>
+      <div id="whoFilled" class="who-box hidden">
+        <img id="whoAvatar" alt="">
+        <div style="flex:1;min-width:160px;">
+          <div class="who-name" id="whoName">-</div>
+          <div class="who-sub" id="whoSub">-</div>
+        </div>
+        <button type="button" id="whoChangeBtn" class="btn sm">Ganti Akun</button>
+      </div>
+
+      <form id="createOrderForm" style="margin-top:14px;">
+        <div class="form-grid">
           <div class="field">
-            <label for="hwidOptInput">HWID PC (Opsional — kosongkan agar dapat Kode Random)</label>
+            <label for="hwidOptInput">HWID PC (Opsional — kosongkan agar dapat Kode Random 1-PC)</label>
             <input id="hwidOptInput" class="input" maxlength="20" placeholder="Kosongkan = Kode Random 1-PC | ZENS-XXXXXXXX">
           </div>
         </div>
         <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-          <button id="createBtn" type="submit" class="btn primary">💳 Buat Invoice Deposit SeaBank</button>
+          <button id="createBtn" type="submit" class="btn primary">💳 Buat Invoice & Tampilkan Rekening</button>
           <span id="formErr" class="err"></span>
         </div>
       </form>
@@ -189,16 +223,16 @@
 
     <section class="card hidden" id="invoiceCard">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-        <h2 style="margin:0;">2. Selesaikan Transfer SeaBank <span id="invIdLbl"></span></h2>
+        <h2 style="margin:0;">3. Selesaikan Transfer <span id="invIdLbl"></span></h2>
         <span id="invStatusPill" class="status-pill st-pending">MENUNGGU TRANSFER</span>
       </div>
 
       <div class="inv-box">
         <div class="bank-row">
           <div>
-            <div style="font-size:11.5px;color:var(--muted);">Rekening Resmi Tujuan (SeaBank)</div>
-            <div class="mono-big">SEABANK : 901997802454</div>
-            <div style="font-size:12.5px;color:#e2e8f0;">a.n. <strong>Andika Ardiansyah</strong></div>
+            <div style="font-size:11.5px;color:var(--muted);">Rekening Resmi Tujuan</div>
+            <div class="mono-big" id="payBankLbl">-</div>
+            <div style="font-size:12.5px;color:#e2e8f0;">a.n. <strong id="payNameLbl">-</strong></div>
           </div>
           <button type="button" class="btn sky sm" id="copyRekBtn">📋 Salin No. Rekening</button>
         </div>
@@ -212,12 +246,15 @@
           <button type="button" class="btn ok sm" id="copyAmtBtn">📋 Salin Nominal Persis</button>
         </div>
 
+        <div id="invBuyerNote" class="note-ok">-</div>
+
         <div id="invPaidBox" class="license-box hidden">
           <strong style="color:#6ee7b7;font-size:14.5px;">✅ Pembayaran Terkonfirmasi! Ini Kode Lisensi Resmi Anda:</strong>
           <div class="license-code" id="invLicenseOut"></div>
+          <div id="invDeliveredLbl" style="font-size:12.5px;color:#a7f3d0;"></div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
             <button type="button" class="btn ok sm" id="copyLicenseBtn">📋 Salin Kode Lisensi</button>
-            <span style="font-size:12px;color:#cbd5e1;">Tempel kode di Gerbang Login aplikasi ZENSSTUDIO v2.2.0. Otomatis terkunci ke 1 PC Anda.</span>
+            <span style="font-size:12px;color:#cbd5e1;">Tempel kode di Gerbang Login aplikasi ZENSSTUDIO. Otomatis terkunci ke 1 PC Anda.</span>
           </div>
         </div>
 
@@ -236,17 +273,17 @@
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <button id="confirmBtn" type="submit" class="btn ok">✅ Saya Sudah Transfer Sesuai Nominal Unik</button>
             <button id="resetInvBtn" type="button" class="btn sm">Buat Invoice Baru</button>
-            <span id="invToast" class="toast"></span>
           </div>
         </form>
+        <span id="invToast" class="toast"></span>
       </div>
       <p style="font-size:12px;color:var(--muted);margin-top:10px;">
-        Halaman ini mengecek status otomatis setiap 3 detik. Jika mengalami kendala atau butuh <strong>Kode Generate Backup</strong>, hubungi <a href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Discord Open Ticket</a> dengan menyertakan ID Invoice Anda.
+        Halaman ini mengecek status otomatis setiap 4 detik. Kendala / butuh <strong>Kode Backup</strong>? Hubungi <a href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Discord Open Ticket</a> dengan menyertakan ID Invoice Anda.
       </p>
     </section>
 
     <section class="card">
-      <h2>Cek Invoice Lama &amp; Unduhan Aplikasi</h2>
+      <h2>Cek Invoice Lama & Unduhan Aplikasi</h2>
       <div class="form-grid" style="margin-bottom:12px;">
         <div class="field">
           <label for="lookupIdInput">No. Invoice (INV-XXXXXX)</label>
@@ -259,7 +296,7 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
         <button id="lookupBtn" type="button" class="btn sky sm">🔍 Cek Status Pembayaran</button>
-        <a class="btn sm" href="https://harkanhadif-blip.github.io/hamaxplenger-update/" target="_blank" rel="noopener">⬇ Portal Unduhan v2.2.0</a>
+        <a class="btn sm" href="https://harkanhadif-blip.github.io/hamaxplenger-update/" target="_blank" rel="noopener">⬇ Portal Unduhan</a>
         <a class="btn sm" href="https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X" target="_blank" rel="noopener">☁ Google Drive Resmi</a>
         <a class="btn sm" href="https://discord.gg/YRcPknu5H4" target="_blank" rel="noopener">🎟️ Open Ticket Discord</a>
       </div>
@@ -267,35 +304,43 @@
   </main>
 
   <script>
-    let selectedPkg = '30d';
-    let currentOrder = null;
-    let pollTimer = null;
-    let preferredGateway = '';
+    var CFG = {
+      pages: 'https://zensstudio-bayar.pages.dev',
+      worker: 'https://zensstudio-bot.zensstudio-cloud.workers.dev',
+      clientId: '1579425719925088289',
+      oauth: false,
+      invite: 'https://discord.gg/YRcPknu5H4'
+    };
+    var selectedPkg = '30d';
+    var currentOrder = null;
+    var pollTimer = null;
+    var preferredGateway = '';
+    var buyer = null;
+
+    function $(id) { return document.getElementById(id); }
 
     function getApiGateways() {
-      const list = [];
-      const h = (window.location && window.location.hostname) || '';
-      if (h.endsWith('.pages.dev') || h.endsWith('.workers.dev')) {
-        list.push(window.location.origin);
-      }
-      if (!list.includes('https://zensstudio-bayar.pages.dev')) list.push('https://zensstudio-bayar.pages.dev');
-      if (!list.includes('https://zensstudio-bot.zensstudio-cloud.workers.dev')) list.push('https://zensstudio-bot.zensstudio-cloud.workers.dev');
-      if (preferredGateway) {
-        return [preferredGateway, ...list.filter(g => g !== preferredGateway)];
-      }
+      var list = [];
+      var h = (window.location && window.location.hostname) || '';
+      if (h.endsWith('.pages.dev') || h.endsWith('.workers.dev')) list.push(window.location.origin);
+      if (list.indexOf(CFG.pages) < 0) list.push(CFG.pages);
+      if (list.indexOf(CFG.worker) < 0) list.push(CFG.worker);
+      if (preferredGateway) return [preferredGateway].concat(list.filter(function (g) { return g !== preferredGateway; }));
       return list;
     }
 
-    async function apiCall(apiPath, init = {}) {
-      const gateways = getApiGateways();
-      let lastErr = null;
-      for (const gw of gateways) {
-        const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 5500);
+    async function apiCall(apiPath, init) {
+      var gateways = getApiGateways();
+      var lastErr = null;
+      for (var i = 0; i < gateways.length; i++) {
+        var gw = gateways[i];
+        var ctrl = new AbortController();
+        var tid = setTimeout(function () { ctrl.abort(); }, 6500);
         try {
-          const res = await fetch(gw + apiPath, { ...init, signal: ctrl.signal });
+          var opts = Object.assign({}, init || {}, { signal: ctrl.signal });
+          var res = await fetch(gw + apiPath, opts);
           clearTimeout(tid);
-          const data = await res.json();
+          var data = await res.json();
           preferredGateway = gw;
           return data;
         } catch (err) {
@@ -303,35 +348,120 @@
           lastErr = err;
         }
       }
-      throw new Error('Server deposit sementara tidak terjangkau di jaringan ini. Transfer manual ke SEABANK : 901997802454 a.n. Andika Ardiansyah atau hubungi Admin lewat Discord Open Ticket (https://discord.gg/YRcPknu5H4). Detail: ' + (lastErr && lastErr.message ? lastErr.message : 'Timeout'));
+      throw new Error('Server pembayaran sementara tidak terjangkau dari jaringan ini. Coba ganti jaringan / matikan VPN, atau hubungi Admin lewat Discord Open Ticket (' + CFG.invite + ').');
     }
 
-    document.querySelectorAll('.pkg-card').forEach(btn => {
-      btn.addEventListener('click', () => {
+    function oauthRedirectUri() {
+      var h = window.location.hostname;
+      if (h.endsWith('.pages.dev') || h.endsWith('.workers.dev')) return window.location.origin + '/bayar';
+      return window.location.origin + window.location.pathname;
+    }
+
+    function saveBuyer(b) {
+      buyer = b;
+      try { if (b) sessionStorage.setItem('zens_buyer', JSON.stringify(b)); else sessionStorage.removeItem('zens_buyer'); } catch (_) {}
+      renderBuyer();
+    }
+
+    function renderBuyer() {
+      if (buyer && buyer.member) {
+        $('whoEmpty').classList.add('hidden');
+        $('whoFilled').classList.remove('hidden');
+        $('whoAvatar').src = buyer.member.avatarUrl || '';
+        $('whoName').textContent = buyer.member.displayName || buyer.member.username;
+        $('whoSub').textContent = '@' + buyer.member.username + (buyer.session ? ' • terverifikasi login Discord' : ' • kode akan dikirim ke DM akun ini');
+      } else {
+        $('whoEmpty').classList.remove('hidden');
+        $('whoFilled').classList.add('hidden');
+      }
+    }
+
+    function el(tag, props, kids) {
+      var e = document.createElement(tag);
+      Object.keys(props || {}).forEach(function (k) {
+        if (k === 'text') e.textContent = props[k];
+        else if (k === 'style') e.style.cssText = props[k];
+        else e.setAttribute(k, props[k]);
+      });
+      (kids || []).forEach(function (c) { e.appendChild(c); });
+      return e;
+    }
+
+    $('lookupUserBtn').addEventListener('click', async function () {
+      var name = $('discordUserInput').value.trim();
+      var out = $('lookupResult');
+      out.textContent = '';
+      if (name.length < 2) { out.appendChild(el('span', { class: 'err', text: 'Isi username Discord Anda.' })); return; }
+      $('lookupUserBtn').disabled = true;
+      try {
+        var d = await apiCall('/api/discord/lookup?name=' + encodeURIComponent(name));
+        if (!d.ok) { out.appendChild(el('span', { class: 'err', text: d.error || 'Akun tidak ditemukan.' })); return; }
+        var m = d.member;
+        var confirmBtn = el('button', { type: 'button', class: 'btn ok sm', text: '✔ Ya, ini akun saya' });
+        confirmBtn.addEventListener('click', function () { saveBuyer({ member: m, lookupName: name }); out.textContent = ''; });
+        out.appendChild(el('div', { class: 'who-box' }, [
+          el('img', { src: m.avatarUrl, alt: '' }),
+          el('div', { style: 'flex:1;min-width:160px;' }, [
+            el('div', { class: 'who-name', text: m.displayName || m.username }),
+            el('div', { class: 'who-sub', text: '@' + m.username + ' • pastikan foto & nama ini benar akun Anda' })
+          ]),
+          confirmBtn
+        ]));
+      } catch (err) {
+        out.appendChild(el('span', { class: 'err', text: err.message }));
+      } finally {
+        $('lookupUserBtn').disabled = false;
+      }
+    });
+
+    $('whoChangeBtn').addEventListener('click', function () { saveBuyer(null); });
+
+    if (CFG.oauth) {
+      $('oauthWrap').classList.remove('hidden');
+      $('oauthBtn').addEventListener('click', function () {
+        var u = 'https://discord.com/oauth2/authorize?client_id=' + CFG.clientId + '&response_type=token&scope=identify&prompt=none&redirect_uri=' + encodeURIComponent(oauthRedirectUri());
+        window.location.href = u;
+      });
+    }
+
+    document.querySelectorAll('.pkg-card').forEach(function (btn) {
+      btn.addEventListener('click', function () {
         selectedPkg = btn.dataset.pkg;
-        document.querySelectorAll('.pkg-card').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.pkg-card').forEach(function (b) { b.classList.toggle('active', b === btn); });
       });
     });
 
     function renderOrder(o) {
       currentOrder = o;
-      try { localStorage.setItem('zens_last_order', JSON.stringify({ orderId: o.orderId, claimToken: o.claimToken })); } catch(_) {}
-      document.getElementById('invoiceCard').classList.remove('hidden');
-      document.getElementById('invIdLbl').textContent = '(' + o.orderId + ')';
-      document.getElementById('invAmountLbl').textContent = 'Rp ' + Number(o.uniqueAmount).toLocaleString('id-ID');
-      document.getElementById('invPkgSummary').textContent = o.packageLabel + ' • Harga Dasar Rp ' + Number(o.basePrice).toLocaleString('id-ID') + ' + Kode Unik ' + o.uniqueCode;
-      document.getElementById('lookupIdInput').value = o.orderId;
-      document.getElementById('lookupTokenInput').value = o.claimToken;
+      try { localStorage.setItem('zens_last_order', JSON.stringify({ orderId: o.orderId, claimToken: o.claimToken })); } catch (_) {}
+      $('invoiceCard').classList.remove('hidden');
+      $('invIdLbl').textContent = '(' + o.orderId + ')';
+      if (o.payTo) {
+        $('payBankLbl').textContent = o.payTo.bank + ' : ' + o.payTo.accountNo;
+        $('payNameLbl').textContent = o.payTo.accountName;
+      }
+      $('invAmountLbl').textContent = 'Rp ' + Number(o.uniqueAmount).toLocaleString('id-ID');
+      $('invPkgSummary').textContent = o.packageLabel + ' • Harga Dasar Rp ' + Number(o.basePrice).toLocaleString('id-ID') + ' + Kode Unik ' + o.uniqueCode;
+      $('invBuyerNote').textContent = o.discordUserId
+        ? '📬 Kode lisensi akan dikirim otomatis ke DM Discord ' + (o.discordTag || '') + ' setelah dana terverifikasi.'
+        : 'Kode lisensi akan tampil di halaman ini setelah dana terverifikasi.';
+      $('lookupIdInput').value = o.orderId;
+      $('lookupTokenInput').value = o.claimToken;
 
-      const pill = document.getElementById('invStatusPill');
-      const paidBox = document.getElementById('invPaidBox');
-      const formEl = document.getElementById('confirmTransferForm');
+      var pill = $('invStatusPill');
+      var paidBox = $('invPaidBox');
+      var formEl = $('confirmTransferForm');
       if (o.status === 'PAID' && o.licenseCode) {
         pill.className = 'status-pill st-paid';
         pill.textContent = 'LUNAS • LISENSI TERBIT';
         paidBox.classList.remove('hidden');
         formEl.classList.add('hidden');
-        document.getElementById('invLicenseOut').textContent = o.licenseCode;
+        $('invLicenseOut').textContent = o.licenseCode;
+        $('invDeliveredLbl').textContent = o.deliveredVia === 'dm'
+          ? '📬 Kode juga sudah dikirim ke DM Discord Anda.'
+          : o.deliveredVia === 'ticket'
+            ? '📬 DM Anda tertutup — kode dikirim lewat channel privat di server Discord.'
+            : o.discordUserId ? '⏳ Sedang mengirim kode ke DM Discord Anda…' : '';
       } else if (o.status === 'VERIFYING') {
         pill.className = 'status-pill st-verifying';
         pill.textContent = 'DIVERIFIKASI (AUTO / OWNER)';
@@ -343,129 +473,156 @@
         paidBox.classList.add('hidden');
       } else {
         pill.className = 'status-pill st-pending';
-        pill.textContent = 'MENUNGGU TRANSFER SEABANK';
+        pill.textContent = 'MENUNGGU TRANSFER';
         paidBox.classList.add('hidden');
         formEl.classList.remove('hidden');
       }
+      if (o.status === 'PAID' && o.deliveredVia && pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    }
+
+    async function loadOrder(id, tk) {
+      var d = await apiCall('/api/orders/status?id=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(tk));
+      if (d && d.ok && d.order) {
+        renderOrder(d.order);
+        if (pollTimer) clearInterval(pollTimer);
+        if (!(d.order.status === 'PAID' && d.order.deliveredVia)) pollTimer = setInterval(pollOrder, 4000);
+        return true;
+      }
+      return false;
     }
 
     async function pollOrder() {
-      if (!currentOrder || currentOrder.status === 'PAID') return;
+      if (!currentOrder) return;
       try {
-        const d = await apiCall('/api/orders/status?id=' + encodeURIComponent(currentOrder.orderId) + '&token=' + encodeURIComponent(currentOrder.claimToken));
+        var d = await apiCall('/api/orders/status?id=' + encodeURIComponent(currentOrder.orderId) + '&token=' + encodeURIComponent(currentOrder.claimToken));
         if (d && d.ok && d.order) renderOrder(d.order);
-      } catch(_) {}
+      } catch (_) {}
     }
 
-    document.getElementById('createOrderForm').addEventListener('submit', async (e) => {
+    $('createOrderForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      const errEl = document.getElementById('formErr');
+      var errEl = $('formErr');
       errEl.textContent = '';
-      const btn = document.getElementById('createBtn');
+      if (!buyer || !buyer.member) { errEl.textContent = 'Hubungkan akun Discord Anda dulu (langkah 2) agar kode bisa dikirim via DM.'; return; }
+      var btn = $('createBtn');
       btn.disabled = true;
       btn.textContent = 'Membuat Invoice…';
       try {
-        const d = await apiCall('/api/orders/create', {
+        var payload = { packageKey: selectedPkg, hwid: $('hwidOptInput').value.trim() };
+        if (buyer.session) payload.session = buyer.session; else payload.discordUser = buyer.lookupName;
+        var d = await apiCall('/api/orders/create', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            packageKey: selectedPkg,
-            discordTag: document.getElementById('discordTagInput').value.trim(),
-            hwid: document.getElementById('hwidOptInput').value.trim()
-          })
+          body: JSON.stringify(payload)
         });
         if (!d.ok) { errEl.textContent = d.error || 'Gagal membuat invoice.'; return; }
         renderOrder(d.order);
         if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(pollOrder, 3000);
-        document.getElementById('invoiceCard').scrollIntoView({ behavior: 'smooth' });
+        pollTimer = setInterval(pollOrder, 4000);
+        $('invoiceCard').scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
         errEl.textContent = err.message || 'Koneksi error.';
       } finally {
         btn.disabled = false;
-        btn.textContent = '💳 Buat Invoice Deposit SeaBank';
+        btn.textContent = '💳 Buat Invoice & Tampilkan Rekening';
       }
     });
 
-    document.getElementById('confirmTransferForm').addEventListener('submit', async (e) => {
+    $('confirmTransferForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!currentOrder) return;
-      const btn = document.getElementById('confirmBtn');
-      const toast = document.getElementById('invToast');
+      var btn = $('confirmBtn');
+      var toast = $('invToast');
       btn.disabled = true;
       try {
-        const d = await apiCall('/api/orders/confirm', {
+        var d = await apiCall('/api/orders/confirm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             orderId: currentOrder.orderId,
             claimToken: currentOrder.claimToken,
-            senderName: document.getElementById('senderNameInput').value.trim(),
-            note: document.getElementById('senderNoteInput').value.trim()
+            senderName: $('senderNameInput').value.trim(),
+            note: $('senderNoteInput').value.trim()
           })
         });
         if (d.ok && d.order) {
           renderOrder(d.order);
-          toast.textContent = 'Konfirmasi terkirim! Sedang dicocokkan dengan mutasi SeaBank…';
+          toast.textContent = 'Konfirmasi terkirim! Sedang dicocokkan dengan mutasi rekening…';
         } else {
           toast.textContent = d.error || 'Gagal kirim konfirmasi.';
         }
       } catch (err) {
-        toast.textContent = err.message || 'Gagal menghubungi server konfirmasi.';
+        toast.textContent = err.message || 'Gagal menghubungi server.';
       } finally {
         btn.disabled = false;
       }
     });
 
-    document.getElementById('copyRekBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText('901997802454');
-      document.getElementById('invToast').textContent = 'No. Rekening SeaBank 901997802454 disalin!';
+    $('copyRekBtn').addEventListener('click', function () {
+      if (!currentOrder || !currentOrder.payTo) return;
+      navigator.clipboard.writeText(currentOrder.payTo.accountNo);
+      $('invToast').textContent = 'Nomor rekening disalin!';
     });
-    document.getElementById('copyAmtBtn').addEventListener('click', () => {
+    $('copyAmtBtn').addEventListener('click', function () {
       if (!currentOrder) return;
       navigator.clipboard.writeText(String(currentOrder.uniqueAmount));
-      document.getElementById('invToast').textContent = 'Nominal ' + currentOrder.uniqueAmount + ' disalin!';
+      $('invToast').textContent = 'Nominal ' + currentOrder.uniqueAmount + ' disalin!';
     });
-    document.getElementById('copyLicenseBtn').addEventListener('click', () => {
+    $('copyLicenseBtn').addEventListener('click', function () {
       if (!currentOrder || !currentOrder.licenseCode) return;
       navigator.clipboard.writeText(currentOrder.licenseCode);
-      document.getElementById('invToast').textContent = 'Kode Lisensi resmi berhasil disalin!';
+      $('invToast').textContent = 'Kode lisensi disalin!';
     });
-    document.getElementById('resetInvBtn').addEventListener('click', () => {
+    $('resetInvBtn').addEventListener('click', function () {
       currentOrder = null;
-      try { localStorage.removeItem('zens_last_order'); } catch(_) {}
-      document.getElementById('invoiceCard').classList.add('hidden');
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      try { localStorage.removeItem('zens_last_order'); } catch (_) {}
+      $('invoiceCard').classList.add('hidden');
     });
-    document.getElementById('lookupBtn').addEventListener('click', async () => {
-      const id = document.getElementById('lookupIdInput').value.trim().toUpperCase();
-      const tk = document.getElementById('lookupTokenInput').value.trim();
+    $('lookupBtn').addEventListener('click', async function () {
+      var id = $('lookupIdInput').value.trim().toUpperCase();
+      var tk = $('lookupTokenInput').value.trim();
       if (!id || !tk) return;
       try {
-        const d = await apiCall('/api/orders/status?id=' + encodeURIComponent(id) + '&token=' + encodeURIComponent(tk));
-        if (d && d.ok && d.order) {
-          renderOrder(d.order);
-          if (pollTimer) clearInterval(pollTimer);
-          if (d.order.status !== 'PAID') pollTimer = setInterval(pollOrder, 3000);
-        } else {
-          alert((d && d.error) || 'Invoice tidak ditemukan.');
-        }
+        var ok = await loadOrder(id, tk);
+        if (!ok) alert('Invoice atau token tidak cocok.');
       } catch (err) {
         alert(err.message || 'Gagal memeriksa invoice.');
       }
     });
 
-    try {
-      const saved = JSON.parse(localStorage.getItem('zens_last_order') || 'null');
-      if (saved && saved.orderId && saved.claimToken) {
-        apiCall('/api/orders/status?id=' + encodeURIComponent(saved.orderId) + '&token=' + encodeURIComponent(saved.claimToken))
-          .then(d => {
-            if (d && d.ok && d.order) {
-              renderOrder(d.order);
-              if (d.order.status !== 'PAID') pollTimer = setInterval(pollOrder, 3000);
-            }
-          }).catch(() => {});
+    (async function init() {
+      try { var sb = JSON.parse(sessionStorage.getItem('zens_buyer') || 'null'); if (sb && sb.member) buyer = sb; } catch (_) {}
+      var hash = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+      var at = hash.get('access_token');
+      if (at) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        try {
+          var d = await apiCall('/api/auth/discord', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ accessToken: at })
+          });
+          if (d.ok) saveBuyer({ member: d.user, session: d.session });
+          else $('lookupResult').appendChild(el('span', { class: 'err', text: d.error || 'Login Discord gagal.' }));
+        } catch (err) {
+          $('lookupResult').appendChild(el('span', { class: 'err', text: err.message }));
+        }
       }
-    } catch(_) {}
+      renderBuyer();
+      var qs = new URLSearchParams(window.location.search);
+      var inv = qs.get('inv');
+      var tk = qs.get('t');
+      try {
+        if (inv && tk) {
+          await loadOrder(inv.toUpperCase(), tk);
+          $('invoiceCard').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+        var saved = JSON.parse(localStorage.getItem('zens_last_order') || 'null');
+        if (saved && saved.orderId && saved.claimToken) await loadOrder(saved.orderId, saved.claimToken);
+      } catch (_) {}
+    })();
   </script>
 </body>
 </html>
