@@ -1,6 +1,6 @@
 {
-  "version": "2.3.1",
-  "minAllowedVersion": "2.3.1",
+  "version": "2.3.2",
+  "minAllowedVersion": "2.3.2",
   "mandatory": true,
   "isDirectExe": true,
   "asarSha256": null,
@@ -10,33 +10,31 @@
   "telemetryControlTopic": "zens_ctl_8b49e1c207a54f3d962e10c84b7a53e9",
   "telemetryIncidentTopic": "zens_inc_9e31c48a72b05f16d84320a9c71e5b42",
   "revokedHwids": [],
-  "publishedAt": "2026-12-17T14:26:18.764Z",
-  "notes": "Update ZENSSTUDIO v2.3.1 (Full Native Rust Engine) — Auto-clean Electron lama agar update dari v2.2.x mulus, RAM ~33 MB super ringan, ZENS AI 7.5 Cloud 24/7 gratis tanpa API Key, Bukti Order Web terintegrasi langsung ke Panel Discord Owner, dan keamanan Anti-Debug berlapis.",
+  "publishedAt": "2026-12-17T19:10:25.159Z",
+  "notes": "Update ZENSSTUDIO v2.3.2 (Full Native Rust Engine) — Perbaikan tombol Lokasi File & Lihat Hasil (Video, Foto 5K, Clipper, Gabung & Riwayat), Pin SHA-256 Engine FFmpeg, Single-Instance Lock, Auto-Clean Electron lama, RAM ~33 MB super ringan, dan ZENS AI 7.5 Cloud 24/7.",
   "gdriveUrl": "https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X",
   "orderPortalUrl": "https://harkanhadif-blip.github.io/hamaxplenger-update/bayar.html",
   "webPortalUrl": "https://harkanhadif-blip.github.io/hamaxplenger-update/",
   "githubReleaseUrl": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/latest",
   "supportEmail": "harkanhadif@gmail.com",
   "setup": {
-    "file": "ZENSSTUDIO-Setup-2.3.1.exe",
-    "url": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v2.3.1/ZENSSTUDIO-Setup-2.3.1.exe",
-    "fallbackUrl": "https://drive.usercontent.google.com/download?id=1ntfPRlwvuHM4CFeq5d5R9rHF4OefiQMK&export=download&confirm=t",
+    "file": "ZENSSTUDIO-Setup-2.3.2.exe",
+    "url": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v2.3.2/ZENSSTUDIO-Setup-2.3.2.exe",
     "isDirectExe": true,
-    "gdriveUrl": "https://drive.usercontent.google.com/download?id=1ntfPRlwvuHM4CFeq5d5R9rHF4OefiQMK&export=download&confirm=t",
-    "sha256": "b720a8c575decec6c56f0b7e3c27eb031eda5922079fdfe24c588b801c1d30ac",
-    "size": 62560491
+    "gdriveUrl": "https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X",
+    "sha256": "154b9a2f88596fecb484b007e47614386b08fb33e4d5242f7568f1dfdc9066fb",
+    "size": 62575682
   },
   "portable": {
-    "file": "ZENSSTUDIO-Portable-2.3.1.exe",
-    "url": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v2.3.1/ZENSSTUDIO-Portable-2.3.1.exe",
-    "fallbackUrl": "https://drive.usercontent.google.com/download?id=1bey425e2mAvglIrwvluAuZ8XqnsOjbjn&export=download&confirm=t",
+    "file": "ZENSSTUDIO-Portable-2.3.2.exe",
+    "url": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v2.3.2/ZENSSTUDIO-Portable-2.3.2.exe",
     "isDirectExe": true,
-    "gdriveUrl": "https://drive.usercontent.google.com/download?id=1bey425e2mAvglIrwvluAuZ8XqnsOjbjn&export=download&confirm=t",
-    "sha256": "83cb81118ffd13b7f435345c487028b06cf2b10f93c3d9634ed6f18774218203",
-    "size": 62480830
+    "gdriveUrl": "https://drive.google.com/drive/folders/12-d_Xbe4wm3ui6-Nuxpt9NF9B9DAJa8X",
+    "sha256": "e15b0794955cfaa95999ea3f2537e909730209cd74ddf6c515f8209c008fcff0",
+    "size": 62470854
   },
-  "downloadUrl": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v2.3.1/ZENSSTUDIO-Setup-2.3.1.exe",
-  "sha256": "b720a8c575decec6c56f0b7e3c27eb031eda5922079fdfe24c588b801c1d30ac",
-  "manifestSig": "cgiVSZQSQirEmlpT449_nENdaIA6KFG_8F3mLAvEjkl0PK4NxQh1Qfjz-PjGE3wrCL041Zp4d4AhKMYUbVBICg",
-  "manifestSigV3": "eMv3eHY5gz71NIaIqoAmuHj-7fSE_PHgDhfvNniD3B3Vn4tDmhOsvrMqYMCeFXREypw77OeyP8Hxlw7HsBHiCA"
+  "downloadUrl": "https://github.com/harkanhadif-blip/hamaxplenger-update/releases/download/v2.3.2/ZENSSTUDIO-Setup-2.3.2.exe",
+  "sha256": "154b9a2f88596fecb484b007e47614386b08fb33e4d5242f7568f1dfdc9066fb",
+  "manifestSig": "FuwnOE6vd_0SGfgntoGiUKkEapzV7e9CenfJZ-cLM3JJWr3zSV6agNCR0gMTAbX9FZBUcHFEgUGv3L16emOLAQ",
+  "manifestSigV3": "wZQsQ1PyhL2N_oq6y30XqAGGB04QpVGAR4eaGBsigE-IYt5Ap2SZLS3vfsU5Qp_uPENjXCA5Aw9dG_VnH0VtAw"
 }
