@@ -291,7 +291,7 @@
         </div>
 
         <form id="confirmTransferForm">
-          <div style="font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">Sudah Transfer? Kirim Konfirmasi Agar Langsung Diproses:</div>
+          <div style="font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">Sudah Transfer? Kirim Konfirmasi + Bukti Order (Terkirim ke Panel Owner):</div>
           <div class="form-grid">
             <div class="field">
               <label for="senderNameInput">Nama Pengirim Rekening / E-Wallet</label>
@@ -300,6 +300,11 @@
             <div class="field">
               <label for="senderNoteInput">Jam / Catatan / No. Referensi (Opsional)</label>
               <input id="senderNoteInput" class="input" maxlength="120" placeholder="Contoh: Tf m-banking 21:50">
+            </div>
+            <div class="field" style="grid-column:1/-1;">
+              <label for="proofFileInput">Screenshot Bukti Transfer SeaBank (Opsional — Masuk Langsung ke Panel Bot Owner)</label>
+              <input id="proofFileInput" type="file" accept="image/*" class="input" style="padding:7px;">
+              <span id="proofPreviewLabel" style="font-size:11.5px;color:#94a3b8;">Belum ada gambar dipilih</span>
             </div>
           </div>
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
@@ -616,6 +621,34 @@
       }
     });
 
+    var compressedProofUrl = '';
+    if ($('proofFileInput')) {
+      $('proofFileInput').addEventListener('change', function () {
+        var f = this.files && this.files[0];
+        var lbl = $('proofPreviewLabel');
+        if (!f) { compressedProofUrl = ''; lbl.textContent = 'Belum ada gambar dipilih'; return; }
+        lbl.textContent = 'Memproses gambar…';
+        var rd = new FileReader();
+        rd.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var maxW = 900;
+            var sc = img.width > maxW ? maxW / img.width : 1;
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * sc));
+            c.height = Math.max(1, Math.round(img.height * sc));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            compressedProofUrl = c.toDataURL('image/jpeg', 0.76);
+            if (compressedProofUrl.length > 390000) compressedProofUrl = c.toDataURL('image/jpeg', 0.52);
+            lbl.textContent = 'Siap dikirim (' + Math.round(compressedProofUrl.length / 1024) + ' KB): ' + f.name;
+          };
+          img.onerror = function () { compressedProofUrl = ''; lbl.textContent = 'Gagal membaca gambar.'; };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      });
+    }
+
     $('confirmTransferForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       if (!currentOrder) return;
@@ -630,7 +663,8 @@
             orderId: currentOrder.orderId,
             claimToken: currentOrder.claimToken,
             senderName: $('senderNameInput').value.trim(),
-            note: $('senderNoteInput').value.trim()
+            note: $('senderNoteInput').value.trim(),
+            proofImage: compressedProofUrl || undefined
           })
         });
         if (d.ok && d.order) {
